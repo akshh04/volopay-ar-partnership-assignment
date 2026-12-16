@@ -3,241 +3,279 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volopay AR: concept prototype</title>
-<meta name="claude:search" content="Clickable concept prototype of an accounts receivable tool for Indian B2B businesses. You create and send an invoice with GST, open the customer's pay page, then watch a bank payment with a TDS deduction match itself to the right invoice. Looks like a quiet invoicing app in indigo, white and saffron. Also called an invoice-to-cash demo or payment reconciliation mockup.">
+<title>Volopay Receivables: concept prototype</title>
+<meta name="description" content="A one-minute clickable concept: send a GST invoice, pay it as the customer, and watch the bank credit match itself to the right invoice. Sample data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Volopay Receivables: concept prototype">
+<meta property="og:description" content="Send a GST invoice, pay it as the customer, and watch the payment match itself to the right invoice. Sample data, prepared for CFO Bridge.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318262F'/%3E%3Cpath d='M7 17.5c2.6 1.6 4.4 3.6 5.8 6.4C16 15.6 20.6 9.6 26 6' fill='none' stroke='%23FFE45C' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Clickable concept prototype of an accounts receivable tool for Indian B2B businesses. You create and send a GST invoice, open the customer's pay page, then watch a bank payment with a TDS deduction match itself to the right invoice. Styled like an accountant's ledger pad: pale green paper, blue-black ink, a highlighter and a red PAID stamp.">
 <style>
 /*FONTS*/
 
 :root{
-  --paper:#F5F6FB; --surface:#FFFFFF; --ink:#16153A; --slate:#5F6480; --rule:#E2E4F0; --rule-strong:#CDD0E3;
-  --indigo:#4A47F0; --indigo-deep:#3733C9; --indigo-tint:#ECEBFF;
-  --green:#0B7F57; --green-tint:#E2F5EC;
-  --saffron:#B85F00; --saffron-bright:#E8861A; --saffron-tint:#FFF0DB;
-  --r-sm:6px; --r-md:12px; --r-pill:999px;
-  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
-  --ui:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:#EDF1EA; --sheet:#FFFFFF; --wash:#F5F8F2;
+  --ink:#18262F; --ink-2:#0C161C; --graphite:#5A6763;
+  --rule:#D8E1D4; --rule-strong:#B5C4B0;
+  --green:#2B6A3F; --green-tint:#E4EEE1;
+  --red:#B3261E; --red-tint:#FBEAE7;
+  --hl:#FFE45C;
+  --ui:'Anek Latin',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--ui);font-variant-numeric:tabular-nums}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:4px}
 [hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pad);color:var(--ink);font:400 16px/1.5 var(--ui);font-stretch:100%;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{margin:0;font-family:var(--ui);letter-spacing:-.005em}
+h1{font-size:34px;line-height:1.05;font-weight:700;font-stretch:125%}
+h2{font-size:22px;line-height:1.15;font-weight:700;font-stretch:115%}
+h3{font-size:16px;line-height:1.3;font-weight:700;font-stretch:110%}
+h1[tabindex],h2[tabindex]{outline:none}
+.muted{color:var(--graphite)}
+.num{text-align:right;white-space:nowrap}
+.tk{width:20px;height:20px;color:var(--red);flex:none;display:block}
 
-/* page header */
-.top{background:var(--ink);color:#fff}
-.top-in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font:800 21px/1 var(--display);letter-spacing:-.02em}
-.brand i{font:700 12px/1 var(--ui);font-style:normal;background:var(--indigo);padding:4px 8px;border-radius:var(--r-pill);letter-spacing:.02em}
-.brand span.by{font:500 13px/1.3 var(--ui);letter-spacing:0;color:#B9BBE0;margin-left:6px}
-.notice{font-size:13px;color:#C9CBEA;margin:0}
-.top-right{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.restart{cursor:pointer;background:none;color:#fff;border:1px solid #4B4A7A;border-radius:var(--r-sm);padding:6px 10px;font:600 13px/1.2 var(--ui)}
-.restart:hover{background:#25244F}
-.restart:focus-visible{outline:3px solid #8F8DFF;outline-offset:2px}
+/* header */
+.top{background:var(--sheet);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;gap:10px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wm{font-weight:800;font-stretch:125%;font-size:23px;letter-spacing:-.02em;line-height:1}
+.prod{font-weight:500;font-size:17px;color:var(--graphite);line-height:1}
+.by{font-size:14.5px;color:var(--graphite);line-height:1}
+.by b{color:var(--ink);font-weight:600}
+.top-right{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.notice{font-size:14px;color:var(--graphite);margin:0}
+.restart{cursor:pointer;background:none;border:0;padding:4px 0;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
+.restart:hover{text-decoration-color:var(--ink)}
 
 /* step rail */
-.rail{max-width:1180px;margin:0 auto;padding:22px 24px 0}
-.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--rule-strong)}
+.rail{max-width:1180px;margin:0 auto;padding:26px 24px 0}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
 .rail li{display:block}
-.rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;width:100%;padding:12px 8px 14px 0;border-bottom:4px solid transparent;margin-bottom:-1px}
-.rail button:focus-visible{outline:3px solid var(--indigo);outline-offset:-3px}
-.rail .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--display);background:var(--surface);border:1.5px solid var(--rule-strong);color:var(--slate)}
-.rail .t{font:700 16px/1.2 var(--display);letter-spacing:-.01em}
-.rail .h{font-size:13px;color:var(--slate);line-height:1.3}
-.rail button[aria-current="step"]{border-bottom-color:var(--indigo)}
-.rail button[aria-current="step"] .n{background:var(--indigo);border-color:var(--indigo);color:#fff}
-.rail button.done .n{background:var(--green-tint);border-color:var(--green);color:var(--green)}
-.rail button[aria-disabled="true"]{cursor:not-allowed}
-.rail button[aria-disabled="true"] .t{color:var(--slate)}
-.rail button[aria-disabled="true"] .n{border-style:dashed}
+.rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:1px 12px;align-items:start;width:100%;padding:12px 0 6px;border-top:3px solid var(--rule-strong)}
+.rail button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.rail .n{grid-row:span 2;font:800 30px/1 var(--ui);font-stretch:125%;color:var(--rule-strong);height:30px;display:flex;align-items:center}
+.rail .n .tk{width:28px;height:28px}
+.rail .t{font:700 17px/1.2 var(--ui);font-stretch:112%}
+.rail .h{font-size:14.5px;color:var(--graphite);line-height:1.3}
+.rail button[aria-current="step"]{border-top-color:var(--ink)}
+.rail button[aria-current="step"] .n{color:var(--ink)}
+.rail button.done{border-top-color:var(--green)}
+.rail button[aria-disabled="true"]{cursor:not-allowed;border-top-style:dashed}
+.rail button[aria-disabled="true"] .t{color:var(--graphite)}
 
-/* app panel */
-main{max-width:1180px;margin:0 auto;padding:24px 24px 64px}
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md)}
-.view[hidden]{display:none}
-h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
-h1{font-size:30px;line-height:1.1;font-weight:700}
-h2{font-size:20px;line-height:1.2;font-weight:700}
-h3{font-size:16px;line-height:1.3;font-weight:700}
-h1[tabindex],h2[tabindex]{outline:none}
-.muted{color:var(--slate)}
-.num{text-align:right;white-space:nowrap}
+/* sheets */
+main{max-width:1180px;margin:0 auto;padding:22px 24px 72px}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;box-shadow:0 1px 0 var(--rule)}
 
-.btn{cursor:pointer;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);padding:10px 18px;border-radius:var(--r-sm);font-weight:700;font-size:14.5px;line-height:1.2}
-.btn:hover{background:var(--paper)}
-.btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
-.btn.primary:hover{background:var(--indigo-deep);border-color:var(--indigo-deep)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.primary:disabled:hover{background:var(--indigo);border-color:var(--indigo)}
-.btn.quiet{border-color:transparent;background:none;color:var(--indigo-deep);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+.btn{cursor:pointer;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);padding:11px 18px;border-radius:4px;font-weight:600;font-size:16px;line-height:1.15}
+.btn:hover{background:var(--wash)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink-2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary:disabled:hover{background:var(--ink)}
+.btn.quiet{border-color:transparent;background:none;padding:8px 2px;text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
+.btn.quiet:hover{text-decoration-color:var(--ink)}
 
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:3px 10px 3px 8px;font:700 12.5px/1.4 var(--ui);white-space:nowrap}
-.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.chip.paid{background:var(--green-tint);color:var(--green)}
-.chip.sent{background:var(--indigo-tint);color:var(--indigo-deep)}
-.chip.over{background:var(--saffron-tint);color:var(--saffron)}
-.chip.draft{background:#EEF0F6;color:var(--slate)}
-.chip.work{background:var(--saffron-tint);color:var(--saffron)}
+/* status words, not pills */
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;white-space:nowrap}
+.st .tk{width:18px;height:18px}
+.st-sent{color:var(--graphite)}
+.st-over{color:var(--red)}
+.st-paid{color:var(--green)}
+.st-work{color:var(--ink)}
+.st-work::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 2px #D9B800;animation:blink 1s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.35}}
 
-/* invoices view */
-.inv-head{padding:26px 28px 22px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end;border-bottom:1px solid var(--rule)}
-.inv-head p{margin:6px 0 0;font-size:16px}
-.age{grid-column:1/-1;display:flex;height:10px;border-radius:var(--r-pill);overflow:hidden;background:var(--paper);gap:2px;margin-top:6px}
+/* invoices */
+.inv-head{padding:28px 30px 22px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end}
+.inv-head p{margin:8px 0 0;font-size:17px}
+.age{grid-column:1/-1;display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--wash);gap:2px;margin-top:8px}
 .age i{display:block;height:100%}
-.age-key{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--slate)}
-.age-key b{color:var(--ink);font-weight:700}
-.age-key s{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;text-decoration:none}
+.age-key{grid-column:1/-1;display:flex;gap:20px;flex-wrap:wrap;font-size:14.5px;color:var(--graphite)}
+.age-key b{color:var(--ink);font-weight:600}
+.age-key s{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;text-decoration:none;vertical-align:-1px}
 table{width:100%;border-collapse:collapse}
-th{font:600 13px/1.3 var(--ui);color:var(--slate);text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule)}
-td{padding:15px 16px;border-bottom:1px solid var(--rule);vertical-align:middle}
-th:first-child,td:first-child{padding-left:28px}
-th:last-child,td:last-child{padding-right:28px}
+th{font-weight:600;font-size:14px;color:var(--graphite);text-align:left;padding:10px 16px;border-top:1px solid var(--rule);border-bottom:1.5px solid var(--ink)}
+td{padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:middle;font-size:16px}
+th:first-child,td:first-child{padding-left:30px}
+th:last-child,td:last-child{padding-right:30px}
+td.num,th.num{border-left:1px solid var(--rule)}
 tbody tr:last-child td{border-bottom:0}
-td.no{font-weight:700}
-tr.fresh td{background:var(--indigo-tint);transition:background 1.2s ease .6s}
+td.no{font-weight:700;font-stretch:110%;white-space:nowrap}
+tr.fresh td{background:#FFF6C2;transition:background 1.4s ease .7s}
 tr.fresh.fade td{background:transparent}
 
 /* new invoice */
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.form{padding:26px 28px 28px;border-right:1px solid var(--rule)}
-.form h2{margin-bottom:4px}
+.form{padding:28px 30px 30px;border-right:1px solid var(--rule)}
+.form h2{margin-bottom:6px}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
 .fld{display:grid;gap:6px;margin-top:16px}
-.fld label,.fld .lab{font-weight:600;font-size:13.5px}
-.fld input[type=number],.fld select{border:1.5px solid var(--rule-strong);background:var(--surface);border-radius:var(--r-sm);padding:9px 12px;width:100%;min-height:42px}
-.fld input:focus,.fld select:focus{border-color:var(--indigo)}
+.fld label,.fld .lab{font-weight:600;font-size:14.5px}
+.fld input[type=number],.fld select{border:1.5px solid var(--rule-strong);background:var(--sheet);border-radius:4px;padding:9px 12px;width:100%;min-height:44px;font-size:16px}
+.fld input:focus,.fld select:focus{border-color:var(--ink)}
+.form fieldset:disabled input,.form fieldset:disabled select{background:var(--wash);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opts{display:grid;gap:10px;margin-top:6px}
-.opt{display:grid;grid-template-columns:20px 1fr;gap:4px 10px;align-items:start;font-size:14px}
-.opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--indigo)}
-.opt small{grid-column:2;color:var(--slate);font-size:12.5px;line-height:1.35}
-.form fieldset{border:0;margin:0;padding:0;min-width:0}
-.form fieldset:disabled input,.form fieldset:disabled select{background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
-.form .actions{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.hint{margin:10px 0 0;font-size:13px;color:var(--saffron)}
-.sent-note{margin:8px 0 0;padding:10px 12px;border-radius:var(--r-sm);background:var(--green-tint);color:var(--green);font-size:13.5px;font-weight:600}
+.opt{display:grid;grid-template-columns:20px 1fr;gap:3px 10px;align-items:start;font-size:15px}
+.opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink)}
+.opt small{grid-column:2;color:var(--graphite);font-size:13.5px;line-height:1.35}
+.form .actions{margin-top:26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hint{margin:10px 0 0;font-size:14px;color:var(--red);font-weight:500}
+.sent-note{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--green);background:var(--green-tint);font-size:15px}
 
-.preview{padding:26px 28px;background:var(--paper);border-radius:0 var(--r-md) var(--r-md) 0}
-.paper{background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:26px 28px;max-width:560px;margin:0 auto}
-.paper header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}
-.paper h3{font-size:19px}
-.paper .meta{font-size:13px;color:var(--slate);line-height:1.5}
-.paper .meta b{color:var(--ink)}
-.paper table{font-size:14px}
-.paper th,.paper td{padding:9px 0;border-bottom:1px solid var(--rule)}
+.preview{padding:30px;background:var(--wash);border-radius:0 6px 6px 0}
+.paper{background:var(--sheet);border-radius:2px;padding:28px 30px;max-width:560px;margin:0 auto;box-shadow:0 1px 2px rgba(24,38,47,.08),0 10px 28px rgba(24,38,47,.07)}
+.paper header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.paper h3{font-size:21px;font-stretch:120%}
+.paper .copy{font-size:12.5px;color:var(--graphite);border:1px solid var(--rule-strong);padding:2px 7px;border-radius:2px;white-space:nowrap}
+.paper .meta{font-size:14px;color:var(--graphite);line-height:1.5}
+.paper .meta b{color:var(--ink);font-weight:600}
+.paper .parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.paper table{font-size:15px}
+.paper th,.paper td{padding:8px 0;border-bottom:1px solid var(--rule);border-top:0;font-size:15px}
+.paper th{border-bottom:1.5px solid var(--ink)}
+.paper td.num,.paper th.num{border-left:0}
 .paper th:first-child,.paper td:first-child{padding-left:0}.paper th:last-child,.paper td:last-child{padding-right:0}
-.paper .tot td{border-bottom:0;padding:5px 0}
-.paper .tot .grand td{border-top:1.5px solid var(--ink);padding-top:10px;font:700 18px/1.2 var(--display)}
-.payby{margin-top:18px;padding-top:16px;border-top:1px dashed var(--rule-strong);display:grid;gap:10px;font-size:13px}
-.payby .lab{font-weight:700;font-size:13.5px}
-.payby .grid{display:flex;gap:16px;align-items:center}
+.paper .tot{margin-top:4px}
+.paper .tot td{border-bottom:0;padding:4px 0}
+.paper .tot .grand td{border-top:1.5px solid var(--ink);padding-top:10px;font-size:20px;font-weight:700;font-stretch:115%}
+.payby{margin-top:18px;padding-top:16px;border-top:1px dashed var(--rule-strong);display:grid;gap:10px;font-size:14px}
+.payby .lab{font-weight:600}
+.payby .grid{display:flex;gap:18px;align-items:center}
 .payby svg{flex:none}
 .payby dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
-.payby dt{color:var(--slate)}.payby dd{margin:0;font-weight:600}
+.payby dt{color:var(--graphite)}.payby dd{margin:0;font-weight:600}
 
-/* pay view */
-.pay-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
-.sent-side{padding:28px;border-right:1px solid var(--rule)}
-.sent-side h2{margin-bottom:4px}
-.bubble{margin-top:18px;background:#E8F7EE;border:1px solid #CBE9D8;border-radius:12px 12px 12px 2px;padding:12px 14px;max-width:360px;font-size:14px}
-.bubble b{display:block;font-size:12.5px;color:var(--green);margin-bottom:2px}
-.bubble .lnk{display:block;margin-top:8px;color:var(--indigo-deep);text-decoration:underline;word-break:break-all;font-size:13px}
-.mail{margin-top:14px;border:1px solid var(--rule);border-radius:var(--r-sm);padding:12px 14px;max-width:360px;font-size:13.5px}
-.mail .muted{font-size:12.5px}
-.timeline{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;font-size:14px}
-.timeline li{display:grid;grid-template-columns:20px 1fr;gap:10px}
-.timeline li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);margin:7px 0 0 5px}
-.timeline li.next{color:var(--slate)}
-.timeline li.next::before{background:var(--paper);border:2px solid var(--indigo);width:11px;height:11px;margin:6px 0 0 4px}
-.cust-side{padding:28px;background:var(--paper);border-radius:0 var(--r-md) var(--r-md) 0;display:flex;flex-direction:column;align-items:center}
-.cust-cap{font-size:13px;color:var(--slate);margin:0 0 12px;align-self:flex-start}
-.phone{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:20px;padding:22px 22px 24px}
-.phone .from{font-size:13px;color:var(--slate)}
-.phone .amt{font:800 38px/1.05 var(--display);letter-spacing:-.03em;margin:8px 0 2px}
-.phone .due{font-size:13.5px;color:var(--slate)}
+/* customer pays */
+.pay-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sent-side{padding:30px;border-right:1px solid var(--rule)}
+.sent-side h2{margin-bottom:6px}
+.bubble{margin-top:20px;background:#E3F1DE;border-radius:12px 12px 12px 3px;padding:12px 15px;max-width:380px;font-size:15.5px}
+.bubble b{display:block;font-size:13.5px;color:var(--green);font-weight:600;margin-bottom:2px}
+.bubble .lnk{display:block;margin-top:8px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;word-break:break-all;font-size:14.5px}
+.mail{margin-top:12px;border:1px solid var(--rule);border-radius:4px;padding:11px 15px;max-width:380px;font-size:15px}
+.mail .muted{font-size:13.5px}
+.timeline{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;font-size:15.5px;max-width:380px}
+.timeline li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
+.timeline li:last-child{border-bottom:1px solid var(--rule)}
+.timeline li .tk{width:20px;height:20px}
+.timeline li.next{color:var(--graphite)}
+.timeline li.next::before{content:"";width:14px;height:14px;border:1.5px dashed var(--rule-strong);border-radius:50%;margin-left:3px}
+.cust-side{padding:30px;background:var(--wash);border-radius:0 6px 6px 0;display:flex;flex-direction:column;align-items:center}
+.cust-cap{font-size:14px;color:var(--graphite);margin:0 0 12px;align-self:flex-start}
+.phone{width:100%;max-width:380px;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:26px;padding:24px 22px 22px;box-shadow:0 10px 28px rgba(24,38,47,.08)}
+.phone .from{font-size:14px;color:var(--graphite)}
+.phone .amt{font-size:42px;line-height:1.05;font-weight:800;font-stretch:118%;letter-spacing:-.02em;margin:8px 0 2px}
+.phone .due{font-size:14.5px;color:var(--graphite)}
 .phone hr{border:0;border-top:1px solid var(--rule);margin:16px 0}
-.qr{display:grid;place-items:center;margin:10px 0}
-.qr small{margin-top:6px;color:var(--slate);font-size:12px}
-.phone .tds{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;font-size:13.5px;background:var(--paper);border-radius:var(--r-sm);padding:10px 12px;margin:14px 0}
-.phone .tds input{accent-color:var(--indigo);width:18px;height:18px;margin:1px 0 0}
-.phone .tds small{grid-column:2;color:var(--slate);font-size:12.5px}
-.phone .btn{width:100%;padding:13px 18px;font-size:15.5px}
-.method{border:0;margin:0 0 12px;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);border-radius:var(--r-sm)}
+.method{border:0;margin:0 0 12px;padding:3px;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--pad);border-radius:6px}
 .method label{position:relative;cursor:pointer}
 .method input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.method span{display:block;text-align:center;padding:8px 6px;border-radius:4px;font-weight:600;font-size:13.5px;color:var(--slate)}
-.method input:checked+span{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule-strong)}
-.method input:focus-visible+span{outline:3px solid var(--indigo);outline-offset:1px}
+.method span{display:block;text-align:center;padding:8px 6px;border-radius:4px;font-weight:600;font-size:15px;color:var(--graphite)}
+.method input:checked+span{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgba(24,38,47,.15)}
+.method input:focus-visible+span{outline:3px solid var(--ink);outline-offset:1px}
 .method input:disabled{cursor:not-allowed}
-.phone .va{background:var(--paper);border-radius:var(--r-sm);padding:12px 14px}
-.phone .fine{font-size:12px;color:var(--slate);margin:10px 0 0;text-align:center}
-.phone dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
-.phone dt{color:var(--slate)}.phone dd{margin:0;font-weight:600;text-align:right}
+.qr{display:grid;place-items:center;margin:6px 0 4px}
+.qr small{margin-top:6px;color:var(--graphite);font-size:13px;text-align:center}
+.phone dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14.5px}
+.phone dt{color:var(--graphite)}.phone dd{margin:0;font-weight:600;text-align:right}
+.phone .va{background:var(--wash);border-radius:4px;padding:12px 14px}
+.phone .tds{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;font-size:15px;padding:12px 0;margin:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.phone .tds input{accent-color:var(--ink);width:18px;height:18px;margin:2px 0 0}
+.phone .tds small{grid-column:2;color:var(--graphite);font-size:13.5px}
+.phone .btn{width:100%;padding:14px 18px;font-size:17px}
+.phone .fine{font-size:13px;color:var(--graphite);margin:10px 0 0;text-align:center}
 
-/* match view */
-.match-top{padding:24px 28px 18px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
-.match-top p{margin:6px 0 0;font-size:16px;max-width:60ch}
-.ledger{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);padding:22px 28px 8px}
-.col h3{margin-bottom:10px}
-.col .sub{font-size:13px;color:var(--slate);margin:-6px 0 10px}
-.line{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 14px;border:1.5px solid var(--rule);border-radius:var(--r-sm);margin-bottom:10px;background:var(--surface);align-items:center}
-.line .nar{font-size:12.5px;color:var(--slate);overflow-wrap:anywhere;line-height:1.35}
-.line b.amt{font:700 17px/1.2 var(--display);text-align:right}
-.line .st{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;margin-top:4px}
+/* match */
+.match-top{padding:28px 30px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.match-top p{margin:8px 0 0;font-size:17px;max-width:62ch}
+.ledger{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);padding:24px 30px 10px}
+.col h3{font-size:17px}
+.col .sub{font-size:14px;color:var(--graphite);margin:0 0 12px}
+.line{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 14px;border:1px solid var(--rule);border-radius:4px;margin-bottom:8px;background:var(--sheet);align-items:center}
+.line::before{content:"";position:absolute;z-index:-1;left:6px;top:7px;bottom:7px;width:0;background:var(--hl);opacity:.5;border-radius:1px;transition:width .55s cubic-bezier(.6,0,.25,1)}
+.line.hl::before{width:calc(100% - 12px)}
+.line .nar{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.line .nar b{font-weight:700;font-stretch:110%;margin-right:6px}
+#colIn .nar{font-family:var(--mono);font-size:12.5px;letter-spacing:-.01em;color:var(--ink)}
+.line b.amt{font-size:18px;line-height:1.2;font-weight:700;font-stretch:112%;text-align:right}
+.line .st-row{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14.5px;margin-top:4px;min-height:22px}
 .line .who{font-weight:600}
-.line.is-new{border-color:var(--saffron-bright);background:#FFFBF4}
+.line.past .nar,.line.past .amt,.line.past .who{color:var(--graphite)}
+.line.past .who{font-weight:500}
+.line.is-new{border-color:var(--ink);border-width:1.5px}
 .line.is-new.in{animation:arrive .55s cubic-bezier(.2,.9,.25,1) both}
 .line.hold{visibility:hidden}
-.line.settled{border-color:var(--green);background:#F6FCF9;transition:background .4s,border-color .4s}
-.line.target{border-color:var(--indigo)}
-.tick{display:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;place-items:center;font-size:13px;font-weight:800}
-.settled .tick{display:inline-grid;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) both}
+.line.target{border-color:var(--ink);border-width:1.5px}
+.line.settled{border-color:var(--rule-strong)}
+.line .tick{display:none}
+.line.settled .tick,.line.past .tick{display:block}
+.line.settled .tick{animation:tick .4s ease-out both}
 @keyframes arrive{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
-@keyframes stamp{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.stamp{position:absolute;right:150px;bottom:7px;transform:rotate(-7deg);border:2.5px solid var(--red);color:var(--red);font-weight:800;font-stretch:125%;font-size:17px;line-height:1;letter-spacing:.14em;padding:6px 8px 4px 11px;border-radius:3px;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamp small{display:block;font-size:10px;letter-spacing:.08em;font-weight:600;margin-top:2px;text-align:center}
+.line.settled .stamp{opacity:.85;animation:thunk .34s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes thunk{from{opacity:0;transform:rotate(-7deg) scale(1.9)}to{opacity:.85;transform:rotate(-7deg) scale(1)}}
 .wire{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.wire path{fill:none;stroke:var(--indigo);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
-.wire circle{fill:var(--indigo);opacity:0;stroke:#fff;stroke-width:2}
+.wire path{fill:none;stroke:var(--red);stroke-width:2.25;stroke-linecap:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
+.wire circle{fill:var(--red);opacity:0}
 .wire.draw path{transition:stroke-dashoffset .9s cubic-bezier(.6,.05,.3,1);stroke-dashoffset:0}
 .wire.draw circle{opacity:1;transition:opacity .2s .85s}
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--rule);margin-top:10px}
-.why>div{padding:22px 28px 26px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--rule);margin-top:12px}
+.why>div{padding:24px 30px 28px}
 .why>div+div{border-left:1px solid var(--rule)}
-.why ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:11px;font-size:14.5px}
-.why li{display:grid;grid-template-columns:22px 1fr;gap:10px;opacity:.28;transition:opacity .45s}
-.why li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green-tint);color:var(--green);font-size:12px;font-weight:800;margin-top:1px}
+.why ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0;font-size:15.5px}
+.why li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule);opacity:.25;transition:opacity .45s}
+.why li .tk{margin-top:1px}
 .why.show li{opacity:1}
-.why.show li:nth-child(2){transition-delay:.25s}.why.show li:nth-child(3){transition-delay:.5s}.why.show li:nth-child(4){transition-delay:.75s}
-.why li small{display:block;color:var(--slate);font-size:12.5px}
-.why .foot{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.why.show li:nth-child(2){transition-delay:.2s}.why.show li:nth-child(3){transition-delay:.4s}.why.show li:nth-child(4){transition-delay:.6s}
+.why li b{font-weight:600}
+.why li small{display:block;color:var(--graphite);font-size:14px;line-height:1.4}
+.why .foot{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r-sm);font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);z-index:5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px;font-size:15.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.toast::before{content:"✓";margin-right:10px;color:#7CE0B4}
-.toast.warn::before{content:"!";color:#FFC27A;font-weight:800}
+.toast.warn{box-shadow:inset 4px 0 0 var(--hl);padding-left:22px}
 
 @media (max-width:900px){
   .split,.pay-wrap,.why{grid-template-columns:1fr}
   .form,.sent-side,.why>div+div{border-right:0;border-left:0}
   .form,.sent-side{border-bottom:1px solid var(--rule)}
-  .preview,.cust-side{border-radius:0 0 var(--r-md) var(--r-md)}
+  .preview,.cust-side{border-radius:0 0 6px 6px}
   .why>div+div{border-top:1px solid var(--rule)}
   .ledger{grid-template-columns:1fr;padding:20px 16px 4px}
-  .wire{display:none}
-  .ledger .gap{display:none}
+  .wire,.ledger .gap{display:none}
+  #colOpen{margin-top:14px}
   .inv-head{grid-template-columns:1fr}
+  .rail ol{gap:0 14px}
   .rail .h{display:none}
-  .rail button{grid-template-columns:34px 1fr;padding-right:4px}
-  .rail .t{font-size:14px}
+  .rail button{grid-template-columns:1fr;gap:4px}
+  .rail .n{grid-row:auto;font-size:22px;height:24px}
+  .rail .n .tk{width:22px;height:22px}
+  .rail .t{font-size:14.5px}
   th:nth-child(3),td:nth-child(3){display:none}
+  .stamp{right:120px}
 }
 @media (max-width:560px){
   main,.rail,.top-in{padding-left:14px;padding-right:14px}
+  .notice{font-size:13px}
+  h1{font-size:28px}
   th:nth-child(2),td:nth-child(2){display:none}
-  .row2{grid-template-columns:1fr}
-  h1{font-size:25px}
+  .row2,.paper .parties{grid-template-columns:1fr}
   th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}
   .inv-head,.form,.preview,.sent-side,.cust-side,.match-top,.why>div{padding-left:16px;padding-right:16px}
+  .paper{padding:22px 18px}
+  .stamp{right:auto;left:38%;bottom:6px}
+  td{font-size:15px}
+  .st{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -246,15 +284,15 @@ tr.fresh.fade td{background:transparent}
 </head>
 <body>
 
-<div class="top">
+<header class="top">
   <div class="top-in">
-    <div class="brand"><span>volopay</span><i>AR</i><span class="by" id="by" hidden></span></div>
+    <div class="brand"><span class="wm">volopay</span><span class="prod">Receivables</span><span class="by" id="by" hidden></span></div>
     <div class="top-right">
-      <p class="notice">Concept prototype for a partnerships assignment. Sample data, not the live product.</p>
+      <p class="notice">Concept prototype with sample data. Not the live product.</p>
       <button type="button" class="restart" id="restart">Restart demo</button>
     </div>
   </div>
-</div>
+</header>
 
 <nav class="rail" aria-label="Demo steps">
   <ol>
@@ -328,7 +366,7 @@ tr.fresh.fade td{background:transparent}
       <div class="sent-side">
         <h2 id="h-pay" tabindex="-1">Your customer gets one link</h2>
         <p class="muted" style="margin:0">It arrives by WhatsApp and email, so they don't need an account.</p>
-        <div class="bubble"><b>WhatsApp · Kestrel Precision Works</b>
+        <div class="bubble"><b>WhatsApp from Kestrel Precision Works</b>
           Hi <span data-x="first"></span> team, invoice INV-1042 for <span data-x="total"></span> is ready. Due <span data-x="due"></span>.
           <span class="lnk">pay.volopay.example/inv-1042</span></div>
         <div class="mail"><span class="muted">Email subject</span><br>Invoice INV-1042 from Kestrel Precision Works, due <span data-x="due"></span></div>
@@ -339,7 +377,7 @@ tr.fresh.fade td{background:transparent}
         <div class="phone">
           <div class="from">Kestrel Precision Works Pvt Ltd</div>
           <div class="amt" id="payAmt"></div>
-          <div class="due">Invoice INV-1042 · due <span data-x="due"></span></div>
+          <div class="due">Invoice INV-1042, due <span data-x="due"></span></div>
           <hr>
           <fieldset class="method" id="method"><legend class="sr">How to pay</legend>
             <label><input type="radio" name="method" value="bank"><span>Bank transfer</span></label>
@@ -366,29 +404,30 @@ tr.fresh.fade td{background:transparent}
     </div>
     <div class="ledger" id="ledger">
       <div class="col" id="colIn">
-        <h3>Money in</h3>
-        <p class="sub">Bank credits, newest first</p>
+        <h3>Bank statement</h3>
+        <p class="sub">Kestrel's current account, newest first</p>
         <div class="line is-new hold" id="credit">
           <div class="nar" id="narr"></div><b class="amt" id="crAmt"></b>
-          <div class="st"><span class="who"></span><span id="crSt"></span></div>
+          <div class="st-row"><span class="who"></span><span id="crSt"></span></div>
         </div>
-        <div class="line settled"><div class="nar">UPI/ref 5307…/GREENFIELD TEXTILES</div><b class="amt">₹45,000</b>
-          <div class="st"><span class="who">Matched to INV-1039</span><span class="tick">✓</span></div></div>
-        <div class="line settled"><div class="nar">NEFT/N3451…/HARBOR LANE PKG</div><b class="amt">₹82,600</b>
-          <div class="st"><span class="who">Matched to INV-1038</span><span class="tick">✓</span></div></div>
+        <div class="line past"><div class="nar">UPI/530712/GREENFIELD TEXTILES/INV-1039</div><b class="amt">₹45,000</b>
+          <div class="st-row"><span class="who">Matched to INV-1039 on 14 Dec</span><span class="tick" data-tick></span></div></div>
+        <div class="line past"><div class="nar">NEFT/N3451904/HARBOR LANE PKG/KPW8800001038</div><b class="amt">₹82,600</b>
+          <div class="st-row"><span class="who">Matched to INV-1038 on 12 Dec</span><span class="tick" data-tick></span></div></div>
       </div>
       <div class="gap" aria-hidden="true"></div>
       <div class="col" id="colOpen">
         <h3>Open invoices</h3>
         <p class="sub">Waiting for payment</p>
-        <div class="line"><div class="nar">INV-1040 · Harbor Lane Packaging</div><b class="amt">₹58,000</b>
-          <div class="st"><span class="chip over">Overdue 6 days</span></div></div>
-        <div class="line"><div class="nar">INV-1041 · Greenfield Textiles</div><b class="amt">₹36,400</b>
-          <div class="st"><span class="chip sent">Sent</span></div></div>
-        <div class="line" id="mInv42"><div class="nar">INV-1042 · Meridian Auto Components</div><b class="amt" id="m42Amt"></b>
-          <div class="st"><span id="m42St"></span><span class="tick">✓</span></div></div>
+        <div class="line"><div class="nar"><b>INV-1040</b>Harbor Lane Packaging</div><b class="amt">₹58,000</b>
+          <div class="st-row"><span class="st st-over">6 days overdue</span></div></div>
+        <div class="line"><div class="nar"><b>INV-1041</b>Greenfield Textiles</div><b class="amt">₹36,400</b>
+          <div class="st-row"><span class="st st-sent">Sent, due 8 Jan</span></div></div>
+        <div class="line" id="mInv42"><div class="nar"></div><b class="amt" id="m42Amt"></b>
+          <div class="st-row"><span id="m42St"></span><span class="tick" data-tick></span></div>
+          <div class="stamp" aria-hidden="true">PAID<small>16 DEC 2026</small></div></div>
       </div>
-      <svg class="wire" id="wire" aria-hidden="true"><path id="wirePath" d=""/><circle id="wireA" r="6"/><circle id="wireB" r="6"/></svg>
+      <svg class="wire" id="wire" aria-hidden="true"><path id="wirePath" d=""/><circle id="wireA" r="4"/><circle id="wireB" r="4"/></svg>
     </div>
     <div class="why" id="why">
       <div>
@@ -407,19 +446,23 @@ tr.fresh.fade td{background:transparent}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* One place to personalise: set name to the partner firm to show "Offered by …" in the header. */
+/* One place to personalise: set name to the partner firm to show "Prepared for …" in the header. */
 const PARTNER = { name: "CFO Bridge" };
 
 const inr = n => "₹" + new Intl.NumberFormat("en-IN").format(Math.round(n));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+/* An auditor's tick, drawn in red pencil. */
+const TICK = `<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 13.4c2.2 1.2 3.8 2.9 5 5.4 2.6-6.6 6.9-11.6 12.1-15.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* Sample customers. "bank" is how the payer's name shows up on a bank statement line. */
 const CUSTOMERS = {
-  "Meridian Auto Components Pvt Ltd": { short: "Meridian Auto Components", first: "Meridian", bank: "MERIDIAN AUTO COMP" },
-  "Harbor Lane Packaging": { short: "Harbor Lane Packaging", first: "Harbor Lane", bank: "HARBOR LANE PKG" },
-  "Greenfield Textiles LLP": { short: "Greenfield Textiles", first: "Greenfield", bank: "GREENFIELD TEXTILES" },
+  "Meridian Auto Components Pvt Ltd": { short: "Meridian Auto Components", first: "Meridian", bank: "MERIDIAN AUTO COMP", city: "Chennai", state: "Tamil Nadu" },
+  "Harbor Lane Packaging": { short: "Harbor Lane Packaging", first: "Harbor Lane", bank: "HARBOR LANE PKG", city: "Pune", state: "Maharashtra" },
+  "Greenfield Textiles LLP": { short: "Greenfield Textiles", first: "Greenfield", bank: "GREENFIELD TEXTILES", city: "Surat", state: "Gujarat" },
 };
+/* The seller. A customer in the same state pays CGST + SGST; any other state pays IGST. */
+const SELLER = { name: "Kestrel Precision Works Pvt Ltd", city: "Pune", state: "Maharashtra" };
 const DEFAULTS = { cust: "Meridian Auto Components Pvt Ltd", qty: 500, rate: 140, surf: 30000, net: 30,
                    upi: true, va: true, rem: true, tds: true, method: "bank" };
 /* stage: draft -> sent -> paid. matched: the match screen has played through at least once. */
@@ -442,11 +485,12 @@ const method = () => (S.method === "upi" && S.upi) || !S.va ? "upi" : "bank";
 /* ---------- invoices list ---------- */
 const OTHERS = [
   { no: "INV-1041", cust: "Greenfield Textiles LLP", due: "8 Jan", st: "sent", amt: 36400 },
-  { no: "INV-1040", cust: "Harbor Lane Packaging", due: "10 Dec", st: "over", amt: 58000 },
+  { no: "INV-1040", cust: "Harbor Lane Packaging", due: "10 Dec", st: "over", amt: 58000, label: "6 days overdue" },
   { no: "INV-1039", cust: "Greenfield Textiles LLP", due: "14 Dec", st: "paid", amt: 45000 },
   { no: "INV-1038", cust: "Harbor Lane Packaging", due: "12 Dec", st: "paid", amt: 82600 },
 ];
-const CHIP = { paid: ["paid", "Paid · Matched"], sent: ["sent", "Sent"], over: ["over", "Overdue"] };
+const STATUS = { paid: "Paid and matched", sent: "Sent", over: "Overdue" };
+const status = (st, label) => `<span class="st st-${st}">${st === "paid" ? TICK : ""}${label || STATUS[st]}</span>`;
 let fresh = false;
 
 function renderList() {
@@ -454,9 +498,8 @@ function renderList() {
   const rows = [...OTHERS];
   if (S.stage !== "draft") rows.unshift({ no: "INV-1042", cust: S.cust, due: dateStr(dueDate()).replace(/ \d{4}$/, ""), st: S.stage === "paid" ? "paid" : "sent", amt: c.total, me: true });
   $("#rows").innerHTML = rows.map(r => {
-    const [cls, label] = CHIP[r.st];
     return `<tr class="${r.me && fresh ? "fresh" : ""}"><td class="no">${r.no}</td><td>${r.cust}</td><td>${r.due}</td>
-      <td><span class="chip ${cls}">${label}</span></td><td class="num">${inr(r.amt)}</td></tr>`;
+      <td>${status(r.st, r.label)}</td><td class="num">${inr(r.amt)}</td></tr>`;
   }).join("");
   if (fresh) { const t = $("#rows .fresh"); setTimeout(() => t && t.classList.add("fade"), 80); fresh = false; }
   const open = rows.filter(r => r.st === "sent" || r.st === "over");
@@ -465,9 +508,9 @@ function renderList() {
   const notDue = sum - over;
   $("#owed").innerHTML = `<b>${inr(sum)}</b> outstanding. ${over ? `<b>${inr(over)}</b> of it is overdue.` : "Nothing is overdue."}${S.stage === "paid" ? " INV-1042 closed on its own." : ""}`;
   const w = x => Math.max(sum ? (x / sum) * 100 : 0, 0);
-  $("#age").innerHTML = `<i style="width:${w(notDue)}%;background:var(--indigo)"></i><i style="width:${w(over)}%;background:var(--saffron-bright)"></i>`;
+  $("#age").innerHTML = `<i style="width:${w(notDue)}%;background:var(--ink)"></i><i style="width:${w(over)}%;background:var(--red)"></i>`;
   $("#age").setAttribute("aria-label", `${inr(notDue)} not yet due, ${inr(over)} overdue`);
-  $("#ageKey").innerHTML = `<span><s style="background:var(--indigo)"></s>Not yet due <b>${inr(notDue)}</b></span><span><s style="background:var(--saffron-bright)"></s>Overdue <b>${inr(over)}</b></span>`;
+  $("#ageKey").innerHTML = `<span><s style="background:var(--ink)"></s>Not yet due <b>${inr(notDue)}</b></span><span><s style="background:var(--red)"></s>Overdue <b>${inr(over)}</b></span>`;
   $("#newInv").textContent = S.stage === "draft" ? "Create invoice" : "View INV-1042";
 }
 
@@ -485,20 +528,26 @@ function qrSvg(size) {
     } else on = rnd() > 0.52;
     if (on) out += `<rect x="${(x * cell).toFixed(2)}" y="${(y * cell).toFixed(2)}" width="${(cell + .3).toFixed(2)}" height="${(cell + .3).toFixed(2)}"/>`;
   }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="#16153A" role="img" aria-label="Sample UPI QR code, not scannable">${out}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="#18262F" role="img" aria-label="Sample UPI QR code, not scannable">${out}</svg>`;
 }
 function renderPaper() {
-  const c = calc(), line1 = S.qty * S.rate;
+  const c = calc(), line1 = S.qty * S.rate, local = C().state === SELLER.state;
+  const tax = local
+    ? `<tr><td class="muted">CGST 9%</td><td class="num">${inr(c.gst / 2)}</td></tr><tr><td class="muted">SGST 9%</td><td class="num">${inr(c.gst / 2)}</td></tr>`
+    : `<tr><td class="muted">IGST 18%</td><td class="num">${inr(c.gst)}</td></tr>`;
   $("#paper").innerHTML = `
-    <header><div><h3>Tax invoice</h3><div class="meta">Kestrel Precision Works Pvt Ltd<br>GSTIN 00AAAAA0000A0Z0 (sample)</div></div>
-      <div class="meta" style="text-align:right"><b>INV-1042</b><br>Issued ${dateStr(ISSUE)}<br>Due <b>${dateStr(dueDate())}</b></div></header>
-    <div class="meta" style="margin-bottom:14px">Bill to<br><b>${S.cust}</b></div>
+    <header><div><h3>Tax invoice</h3><div class="meta" style="margin-top:4px"><b>INV-1042</b>, issued ${dateStr(ISSUE)}<br>Due <b>${dateStr(dueDate())}</b></div></div>
+      <span class="copy">Original for recipient</span></header>
+    <div class="parties">
+      <div class="meta">From<br><b>${SELLER.name}</b><br>${SELLER.city}, ${SELLER.state}<br>GSTIN 27XXXXX0000X1Z5 (sample)</div>
+      <div class="meta">Bill to<br><b>${S.cust}</b><br>${C().city}, ${C().state}<br>Place of supply: ${C().state}</div>
+    </div>
     <table><thead><tr><th scope="col">Item</th><th scope="col" class="num">Amount</th></tr></thead><tbody>
-      <tr><td>CNC machining · ${new Intl.NumberFormat("en-IN").format(S.qty)} pcs × ${inr(S.rate)}</td><td class="num">${inr(line1)}</td></tr>
-      <tr><td>Surface treatment · 1 lot</td><td class="num">${inr(S.surf)}</td></tr></tbody></table>
+      <tr><td>CNC machining, ${new Intl.NumberFormat("en-IN").format(S.qty)} pcs at ${inr(S.rate)}</td><td class="num">${inr(line1)}</td></tr>
+      <tr><td>Surface treatment, 1 lot</td><td class="num">${inr(S.surf)}</td></tr></tbody></table>
     <table class="tot"><tbody>
-      <tr><td class="muted">Subtotal</td><td class="num">${inr(c.base)}</td></tr>
-      <tr><td class="muted">GST 18%</td><td class="num">${inr(c.gst)}</td></tr>
+      <tr><td class="muted">Taxable value</td><td class="num">${inr(c.base)}</td></tr>
+      ${tax}
       <tr class="grand"><td>Amount due</td><td class="num">${inr(c.total)}</td></tr></tbody></table>
     ${(S.upi || S.va) ? `<div class="payby"><div class="lab">Pay this invoice</div><div class="grid">
       ${S.upi ? qrSvg(92) : ""}
@@ -518,7 +567,7 @@ function syncForm() {
 function renderForm() {
   const sent = S.stage !== "draft";
   $("#fs").disabled = sent;
-  $("#h-new").textContent = sent ? `INV-1042 · ${S.stage === "paid" ? "Paid" : "Sent"}` : "New invoice INV-1042";
+  $("#h-new").textContent = sent ? `INV-1042 is ${S.stage === "paid" ? "paid" : "sent"}` : "New invoice INV-1042";
   $("#newLead").hidden = sent;
   $("#sentNote").hidden = !sent;
   $("#sentNote").textContent = S.stage === "paid"
@@ -554,7 +603,7 @@ function renderPay() {
     [paid ? `Customer paid ${inr(c.paid)}` : "Customer pays from the link", paid],
     [S.matched ? "Payment matched to INV-1042" : "Payment matches to INV-1042", S.matched],
   ];
-  $("#timeline").innerHTML = steps.map(([t, d]) => `<li${d ? "" : ' class="next"'}>${t}</li>`).join("");
+  $("#timeline").innerHTML = steps.map(([t, d]) => d ? `<li>${TICK}<span>${t}</span></li>` : `<li class="next"><span>${t}</span></li>`).join("");
 }
 
 /* ---------- match screen ---------- */
@@ -572,17 +621,17 @@ function signals() {
     [S.tds ? `Amount fits after TDS` : `Amount is exact`, S.tds ? `${inr(c.total)} less 2% TDS (${inr(c.tds)}) is ${inr(c.paid)}. That is exactly what arrived.` : `${inr(c.paid)} arrived against ${inr(c.total)} due.`],
     [`Payer name is close`, `“${C().bank}” on the bank line is ${S.cust}.`],
   ];
-  return s.map(([a, b]) => `<li><span><b>${a}</b><small>${b}</small></span></li>`).join("");
+  return s.map(([a, b]) => `<li>${TICK}<span><b>${a}</b><small>${b}</small></span></li>`).join("");
 }
 function after() {
   const c = calc();
   const a = [
-    [`INV-1042 is Paid · Matched`, S.rem ? `Closed in the invoice list, and the reminders stop.` : `Closed in the invoice list.`],
+    [`INV-1042 is paid and matched`, S.rem ? `Closed in the invoice list, and the reminders stop.` : `Closed in the invoice list.`],
     [`Receipt sent to ${C().first}`, `On WhatsApp and email.`],
     [`Entry ready for your books`, `Receipt voucher for ${inr(c.paid)} ready to sync to Tally or Zoho Books (sample).`],
   ];
   if (S.tds) a.push([`TDS of ${inr(c.tds)} noted`, `Held as tax credit to claim, so the books don't show a short payment.`]);
-  return a.map(([x, y]) => `<li><span><b>${x}</b><small>${y}</small></span></li>`).join("");
+  return a.map(([x, y]) => `<li>${TICK}<span><b>${x}</b><small>${y}</small></span></li>`).join("");
 }
 function placeWire(show) {
   const led = $("#ledger"), w = $("#wire");
@@ -606,17 +655,17 @@ function matchBase() {
     ? `NEFT/<wbr>N3461772219/<wbr>${b}/<wbr>${VA.no.replace(/ /g, "")}`
     : `UPI/<wbr>634521907788/<wbr>${b}/<wbr>INV-1042`;
   $("#crAmt").textContent = inr(c.paid);
-  $("#mInv42 .nar").textContent = `INV-1042 · ${C().short}`;
+  $("#mInv42 .nar").innerHTML = `<b>INV-1042</b>${C().short}`;
   $("#m42Amt").textContent = inr(c.total);
   $("#signals").innerHTML = signals();
   $("#after").innerHTML = after();
 }
 function showMatched() {
-  $("#credit").className = "line settled";
+  $("#credit").className = "line settled hl";
   $("#credit .who").textContent = "Matched to INV-1042";
-  $("#crSt").innerHTML = `<span class="tick">✓</span>`;
-  $("#mInv42").className = "line settled";
-  $("#m42St").innerHTML = `<span class="chip paid">Paid · Matched</span>`;
+  $("#crSt").innerHTML = `<span class="tick">${TICK}</span>`;
+  $("#mInv42").className = "line settled hl";
+  $("#m42St").innerHTML = status("paid", "Paid");
   $("#why").classList.add("show");
   $("#matchLead").innerHTML = lead(true);
   placeWire(true); $("#wire").classList.add("draw");
@@ -630,12 +679,14 @@ function runMatch(animate) {
   const cr = $("#credit"), inv = $("#mInv42");
   cr.className = "line is-new hold"; inv.className = "line";
   $("#credit .who").textContent = C().short;
-  $("#crSt").innerHTML = `<span class="chip work">Looking for a match</span>`;
-  $("#m42St").innerHTML = `<span class="chip sent">Sent</span>`;
+  $("#crSt").innerHTML = `<span class="st st-work">Looking for a match</span>`;
+  $("#m42St").innerHTML = status("sent", "Sent, due " + dateStr(dueDate()).replace(/ \d{4}$/, ""));
   $("#why").classList.remove("show"); $("#wire").classList.remove("draw");
   later(() => { cr.classList.remove("hold"); cr.classList.add("in"); placeWire(false); }, 350);
-  later(() => { inv.classList.add("target"); placeWire(false); $("#wire").classList.add("draw"); }, 1500);
-  later(showMatched, 2500);
+  later(() => { cr.classList.add("hl"); }, 1050);
+  later(() => { inv.classList.add("target"); placeWire(false); $("#wire").classList.add("draw"); }, 1450);
+  later(() => { inv.classList.add("hl"); }, 2150);
+  later(showMatched, 2750);
 }
 
 /* ---------- navigation ---------- */
@@ -655,7 +706,7 @@ function updateRail() {
     const b = $("#r" + i);
     b.classList.toggle("done", done[i]);
     b.setAttribute("aria-disabled", String(locked[i]));
-    b.querySelector(".n").textContent = done[i] ? "✓" : String(i);
+    b.querySelector(".n").innerHTML = done[i] ? TICK : String(i);
     b.querySelector(".h").textContent = locked[i] ? LOCKED_HINT[i] : HINT[i];
     b.querySelector("[data-s]").textContent = done[i] ? " (done)" : locked[i] ? " (not available yet)" : "";
     if (i === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
@@ -724,7 +775,8 @@ $("#payBtn").addEventListener("click", () => {
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h !== S.view) go(h); });
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (S.view === "match") placeWire(true); }, 120); });
 
-if (PARTNER.name) { const by = $("#by"); by.textContent = "Offered by " + PARTNER.name; by.hidden = false; }
+if (PARTNER.name) { const by = $("#by"); by.innerHTML = "Prepared for <b>" + PARTNER.name + "</b>"; by.hidden = false; }
+$$("[data-tick]").forEach(e => e.innerHTML = TICK);
 syncForm();
 go(location.hash.slice(1) || "invoices", { keepScroll: true });
 </script>
