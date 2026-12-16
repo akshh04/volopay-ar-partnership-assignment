@@ -90,11 +90,43 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await p.screenshot({ path: SH + 'p_match_upi.png', fullPage: true });
   await p.waitForTimeout(6600);
   ok(await view() === 'invoices' && (await row(1043).innerText()).includes('Paid and matched') && (await row(1042).innerText()).includes('Paid and matched'), 'back to the list: both invoices kept as paid');
+  // ----- round 4: add a new customer -----
+  await p.click('#newInv');
+  await p.selectOption('#cust', '__new'); await p.waitForTimeout(100);
+  ok(await vis('#newCust') && await p.evaluate(() => document.activeElement.id) === 'ncName', 'choosing + Add a new customer opens the panel with focus on the name');
+  ok(await p.locator('#sendBtn').isDisabled() && (await txt('#sendHint')).includes('Add the new customer'), 'cannot send while the new-customer panel is open');
+  await p.click('#ncAdd'); ok((await txt('#ncHint')).includes('business name'), 'empty name refused');
+  await p.fill('#ncName', 'meridian auto components pvt ltd'); await p.fill('#ncCity', 'Chennai'); await p.selectOption('#ncState', 'Tamil Nadu'); await p.click('#ncAdd');
+  ok((await txt('#ncHint')).includes('already in your customer list'), 'duplicate customer refused');
+  await p.fill('#ncName', 'Shah & Sons Forgings Pvt Ltd'); await p.fill('#ncCity', 'Nashik'); await p.selectOption('#ncState', '');
+  await p.press('#ncCity', 'Enter');
+  ok((await txt('#ncHint')).includes('state') && await view() === 'new', 'missing state refused; Enter adds instead of sending the invoice');
+  await p.selectOption('#ncState', 'Maharashtra'); await p.click('#ncAdd'); await p.waitForTimeout(100);
+  ok(!(await vis('#newCust')) && await p.inputValue('#cust') === 'Shah & Sons Forgings Pvt Ltd' && !(await p.locator('#sendBtn').isDisabled()), 'new customer added and selected');
+  { const pp = await txt('#paper'); ok(pp.includes('Shah & Sons Forgings Pvt Ltd') && pp.includes('Nashik, Maharashtra') && pp.includes('CGST 9%') && !pp.includes('IGST'), 'Maharashtra customer: CGST + SGST, address on the invoice'); }
+  await p.screenshot({ path: SH + 'p_newcust.png', fullPage: true });
+  await p.click('#sendBtn'); await p.waitForTimeout(200);
+  ok((await txt('.bubble')).includes('Hi Shah team') && (await txt('.cust-cap')).includes('Shah'), 'pay page greets the new customer');
+  await p.click('#payBtn'); await p.waitForTimeout(3300);
+  ok((await txt('#stmt')).includes('SHAH AND SONS FORGIN') && (await txt('#matchLead')).includes('from Shah') && (await txt('#mTarget')).includes('Shah & Sons Forgings'), 'match screen: bank line, lead and invoice row use the new customer');
+  ok((await txt('#signals')).includes('“SHAH AND SONS FORGIN” on the bank line is Shah & Sons Forgings Pvt Ltd'), 'payer-name signal explains the bank spelling');
+  await p.click('#toList'); await p.waitForTimeout(200);
+  ok((await row(1044).innerText()).includes('Shah & Sons Forgings Pvt Ltd'), 'list shows INV-1044 for the new customer');
+  await p.click('#newInv');
+  ok(await p.inputValue('#cust') === 'Meridian Auto Components Pvt Ltd' && (await p.locator('#cust option', { hasText: 'Shah & Sons' }).count()) === 1, 'next invoice defaults to Meridian; the new customer stays in the list');
+  await p.selectOption('#cust', '__new'); await p.press('#ncName', 'Escape'); await p.waitForTimeout(100);
+  ok(!(await vis('#newCust')) && await p.inputValue('#cust') === 'Meridian Auto Components Pvt Ltd', 'Escape cancels and restores the previous customer');
+  await p.selectOption('#cust', '__new');
+  await p.fill('#ncName', '<img src=x onerror="window.__x=1"> Traders'); await p.fill('#ncCity', 'Indore'); await p.selectOption('#ncState', 'Madhya Pradesh'); await p.click('#ncAdd'); await p.waitForTimeout(200);
+  ok((await txt('#paper')).includes('<img src=x') && (await txt('#paper')).includes('IGST 18%') && await p.evaluate(() => window.__x === undefined), 'a name with markup is shown as text, never run; other state gets IGST');
+  await p.click('#cancelNew'); await p.waitForTimeout(150);
   ok((await p.title()).includes('Accounts Receivable') && (await txt('.brand')).includes('Prepared for CFO Bridge'), 'product named Accounts Receivable, prepared for CFO Bridge');
 
   // ----- mobile -----
   const m = await b.newPage({ viewport: { width: 390, height: 844 } }); m.on('pageerror', e => errs.push(String(e)));
-  await m.goto(URL); await m.click('#newInv'); await m.click('#sendBtn'); await m.waitForTimeout(200);
+  await m.goto(URL); await m.click('#newInv');
+  { const amts = await m.locator('#paper td.num').evaluateAll(els => els.filter(e => e.offsetParent !== null).map(e => e.textContent)); ok(amts.includes('₹1,18,000') && amts.includes('₹18,000') && amts.length >= 4, 'mobile invoice preview keeps its amount column: ' + amts.join(' ')); }
+  await m.click('#sendBtn'); await m.waitForTimeout(200);
   await m.screenshot({ path: SH + 'p_m_pay.png', fullPage: true });
   const sw1 = await m.evaluate(() => document.documentElement.scrollWidth);
   await m.click('#payBtn'); await m.waitForTimeout(3300); await m.screenshot({ path: SH + 'p_m_match.png', fullPage: true });

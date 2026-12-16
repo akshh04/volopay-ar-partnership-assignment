@@ -155,6 +155,12 @@ tr.fresh.fade td{background:transparent}
 .opt small{grid-column:2;color:var(--graphite);font-size:13.5px;line-height:1.35}
 .form .actions{margin-top:26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .hint{margin:10px 0 0;font-size:14px;color:var(--red);font-weight:500}
+.newcust{margin-top:12px;padding:14px 16px 16px;border:1.5px solid var(--ink);border-radius:4px;background:var(--wash)}
+.newcust .nc-head{margin:0;font-weight:700;font-stretch:110%;font-size:16px}
+.newcust .nc-sub{margin:2px 0 0;font-size:13.5px;color:var(--graphite)}
+.newcust .fld{margin-top:12px}
+.newcust .actions{margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.newcust .hint:empty{display:none}
 .sent-note{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--green);background:var(--green-tint);font-size:15px}
 
 .preview{padding:30px;background:var(--wash);border-radius:0 6px 6px 0}
@@ -301,13 +307,13 @@ tr.fresh.fade td{background:transparent}
   .rail .n{grid-row:auto;font-size:22px;height:24px}
   .rail .n .tk{width:22px;height:22px}
   .rail .t{font-size:14.5px}
-  th:nth-child(3),td:nth-child(3){display:none}
+  #v-invoices th:nth-child(3),#v-invoices td:nth-child(3){display:none}
 }
 @media (max-width:560px){
   main,.rail,.top-in{padding-left:14px;padding-right:14px}
   .notice{font-size:13px}
   h1{font-size:28px}
-  th:nth-child(2),td:nth-child(2){display:none}
+  #v-invoices th:nth-child(2),#v-invoices td:nth-child(2){display:none}
   .row2,.paper .parties{grid-template-columns:1fr}
   th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}
   .inv-head,.form,.preview,.sent-side,.cust-side,.match-top,.why>div{padding-left:16px;padding-right:16px}
@@ -365,7 +371,18 @@ tr.fresh.fade td{background:transparent}
         <p class="muted" style="margin:0" id="newLead">Fields are prefilled. Type your own amount and the invoice updates.</p>
         <fieldset id="fs">
         <div class="fld"><label for="cust">Customer</label>
-          <select id="cust"><option>Meridian Auto Components Pvt Ltd</option><option>Harbor Lane Packaging</option><option>Greenfield Textiles LLP</option></select></div>
+          <select id="cust"></select></div>
+        <div class="newcust" id="newCust" role="group" aria-labelledby="ncHead" hidden>
+          <p class="nc-head" id="ncHead">New customer</p>
+          <p class="nc-sub">Their state decides the GST: CGST + SGST inside Maharashtra, IGST anywhere else.</p>
+          <div class="fld"><label for="ncName">Business name</label><input id="ncName" type="text" maxlength="60" autocomplete="off"></div>
+          <div class="row2">
+            <div class="fld"><label for="ncCity">City</label><input id="ncCity" type="text" maxlength="40" autocomplete="off"></div>
+            <div class="fld"><label for="ncState">State</label><select id="ncState"><option value="">Choose a state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div>
+          </div>
+          <p class="hint" id="ncHint" role="status"></p>
+          <div class="actions"><button type="button" class="btn primary" id="ncAdd">Add customer</button><button type="button" class="btn quiet" id="ncCancel">Cancel</button></div>
+        </div>
         <div class="fld"><label for="desc">What it's for</label><input id="desc" type="text" maxlength="80"></div>
         <div class="row2">
           <div class="fld"><label for="amt">Amount before GST (₹)</label><input id="amt" type="number" min="1" step="1" inputmode="numeric"></div>
@@ -486,6 +503,14 @@ const CUSTOMERS = {
   "Harbor Lane Packaging": { short: "Harbor Lane Packaging", first: "Harbor Lane", bank: "HARBOR LANE PKG", city: "Pune", state: "Maharashtra" },
   "Greenfield Textiles LLP": { short: "Greenfield Textiles", first: "Greenfield", bank: "GREENFIELD TEXTILES", city: "Surat", state: "Gujarat" },
 };
+/* A customer typed in on the invoice form. The bank line shows the name the way banks print it:
+   capitals, letters and digits only, cut to 20 characters. */
+const NEW_CUST = "__new";
+function makeCustomer(name, city, state) {
+  const short = name.replace(/[\s,]*(pvt\.?\s*ltd\.?|private\s+limited|limited|ltd\.?|llp)$/i, "").trim() || name;
+  const bank = short.toUpperCase().replace(/&/g, " AND ").replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 20).trim() || "CUSTOMER";
+  return { short, first: short.split(/\s+/)[0], bank, city, state };
+}
 /* The seller. A customer in the same state pays CGST + SGST; any other state pays IGST. */
 const SELLER = { name: "Kestrel Precision Works Pvt Ltd", city: "Pune", state: "Maharashtra" };
 
@@ -559,7 +584,7 @@ function renderList() {
   $("#rows").innerHTML = rows.map(r => {
     const act = r.mine && r.st !== "paid"
       ? `<button type="button" class="rowact" data-open="${r.no}">Open pay link<span class="sr"> for INV-${r.no}</span></button>` : "";
-    return `<tr class="${r.no === freshNo ? "fresh" : ""}"><td class="no">INV-${r.no}</td><td>${r.cust}</td><td>${r.due}</td>
+    return `<tr class="${r.no === freshNo ? "fresh" : ""}"><td class="no">INV-${r.no}</td><td>${esc(r.cust)}</td><td>${r.due}</td>
       <td><span class="stcell">${status(r.st, r.label || labelOf(r.st, r.bal))}${act}</span></td><td class="num">${inr(r.total)}</td></tr>`;
   }).join("");
   if (freshNo) { const t = $("#rows .fresh"); setTimeout(() => t && t.classList.add("fade"), 80); freshNo = null; }
@@ -601,7 +626,7 @@ function renderPaper() {
       <span class="copy">Original for recipient</span></header>
     <div class="parties">
       <div class="meta">From<br><b>${SELLER.name}</b><br>${SELLER.city}, ${SELLER.state}<br>GSTIN 27XXXXX0000X1Z5 (sample)</div>
-      <div class="meta">Bill to<br><b>${d.cust}</b><br>${c.city}, ${c.state}<br>Place of supply: ${c.state}</div>
+      <div class="meta">Bill to<br><b>${esc(d.cust)}</b><br>${esc(c.city)}, ${c.state}<br>Place of supply: ${c.state}</div>
     </div>
     <table><thead><tr><th scope="col">Item</th><th scope="col" class="num">Amount</th></tr></thead><tbody>
       <tr><td>${esc(d.desc || "Services")}</td><td class="num">${inr(d.base)}</td></tr></tbody></table>
@@ -615,6 +640,7 @@ function renderPaper() {
       </div></div>` : `<div class="payby muted">No payment method selected. Turn one on at left.</div>`}`;
 }
 function sendProblem() {
+  if (!$("#newCust").hidden) return "Add the new customer, or cancel, before sending.";
   if (!draft.upi && !draft.va) return "Turn on at least one way to pay before sending.";
   if (!(draft.base > 0)) return "Enter the amount before GST.";
   if (draft.base > 1e9) return "Enter an amount up to ₹1,00,00,00,000.";
@@ -622,8 +648,39 @@ function sendProblem() {
 }
 function syncForm() {
   const g = id => $("#" + id), d = draft;
-  g("cust").value = d.cust; g("desc").value = d.desc; g("amt").value = d.base || ""; g("net").value = String(d.net);
+  renderCustOptions(d.cust); g("desc").value = d.desc; g("amt").value = d.base || ""; g("net").value = String(d.net);
   g("oUpi").checked = d.upi; g("oVa").checked = d.va; g("oRem").checked = d.rem;
+}
+function renderCustOptions(selected) {
+  $("#cust").innerHTML = Object.keys(CUSTOMERS).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")
+    + `<option value="${NEW_CUST}">+ Add a new customer</option>`;
+  $("#cust").value = selected;
+}
+function openNewCustomer() {
+  $("#newCust").hidden = false;
+  ["ncName", "ncCity"].forEach(id => $("#" + id).value = ""); $("#ncState").value = ""; $("#ncHint").textContent = "";
+  renderForm();
+  $("#ncName").focus();
+}
+function closeNewCustomer() {
+  $("#newCust").hidden = true;
+  $("#cust").value = draft.cust;
+  renderForm();
+  $("#cust").focus();
+}
+function addCustomer() {
+  const name = $("#ncName").value.trim().replace(/\s+/g, " "), city = $("#ncCity").value.trim().replace(/\s+/g, " "), state = $("#ncState").value;
+  const problem = name.length < 2 ? "Enter the customer's business name."
+    : Object.keys(CUSTOMERS).some(n => n.toLowerCase() === name.toLowerCase()) ? `${name} is already in your customer list.`
+    : !city ? "Enter the city." : !state ? "Choose the state. It sets the GST." : "";
+  if (problem) { $("#ncHint").textContent = problem; return; }
+  CUSTOMERS[name] = makeCustomer(name, city, state);
+  draft.cust = name;
+  renderCustOptions(name);
+  $("#newCust").hidden = true;
+  renderForm();
+  $("#cust").focus();
+  toast(`${CUSTOMERS[name].short} added to your customers`);
 }
 function renderForm() {
   $("#h-new").textContent = `New invoice INV-${nextNo}`;
@@ -716,7 +773,7 @@ const wbr = s => s.replace(/\//g, "/<wbr>");
 function lead(done) {
   const p = cycle.pay, inv = cur(), n = cycle.before.open.length;
   const N = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || String(n);
-  const head = `<b>${inr(p.cash)}</b> from ${CUSTOMERS[inv.cust].first} came in ${p.method === "bank" ? "by bank transfer" : "by UPI"}. `;
+  const head = `<b>${inr(p.cash)}</b> from ${esc(CUSTOMERS[inv.cust].first)} came in ${p.method === "bank" ? "by bank transfer" : "by UPI"}. `;
   return head + (done
     ? `${N} invoices were open and nobody typed a reference. It found INV-${inv.no} on its own${p.full ? "" : " and recorded a part payment"}.`
     : `${N} invoices are open and nobody typed a reference. Watch which one it picks.`);
@@ -731,7 +788,7 @@ function signals() {
     : p.tds
       ? [`Amount fits after TDS`, `${inr(B)} due, less 2% TDS on the taxable part (${inr(p.tds)}), is ${inr(p.cash)}. That is exactly what arrived.`]
       : [`Amount is exact`, `${inr(p.cash)} arrived against ${inr(B)} due.`];
-  const s = [first, amount, [`Payer name is close`, `“${c.bank}” on the bank line is ${inv.cust}.`]];
+  const s = [first, amount, [`Payer name is close`, `“${c.bank}” on the bank line is ${esc(inv.cust)}.`]];
   return s.map(([a, b]) => `<li>${TICK}<span><b>${a}</b><small>${b}</small></span></li>`).join("");
 }
 function after() {
@@ -740,7 +797,7 @@ function after() {
     p.full
       ? [`INV-${inv.no} is paid and matched`, inv.rem ? `Closed in the invoice list, and the reminders stop.` : `Closed in the invoice list.`]
       : [`INV-${inv.no} is part paid`, `${inr(p.left)} is still due.${inv.rem ? " Reminders continue for the balance." : ""}`],
-    [`Receipt sent to ${first}`, `For ${inr(p.cash)}, on WhatsApp and email.`],
+    [`Receipt sent to ${esc(first)}`, `For ${inr(p.cash)}, on WhatsApp and email.`],
     [`Entry ready for your books`, `Receipt voucher for ${inr(p.cash)} ready to sync to Tally or Zoho Books (sample).`],
   ];
   if (p.tds) a.push([`TDS of ${inr(p.tds)} noted`, `Held as tax credit to claim, so the books don't show a short payment.`]);
@@ -763,12 +820,12 @@ function matchBase() {
   $("#matchLead").innerHTML = lead(false);
   $("#stmt").innerHTML =
     `<div class="line is-new hold" id="credit"><div class="nar">${wbr(p.narr)}</div><b class="amt">${inr(p.cash)}</b>
-      <div class="st-row"><span class="who">${CUSTOMERS[inv.cust].short}</span><span id="crSt"></span></div></div>` +
+      <div class="st-row"><span class="who">${esc(CUSTOMERS[inv.cust].short)}</span><span id="crSt"></span></div></div>` +
     credits.slice(1, 4).map(cr => `<div class="line past"><div class="nar">${wbr(cr.narr)}</div><b class="amt">${inr(cr.amt)}</b>
       <div class="st-row"><span class="who">${cr.note}</span><span class="tick">${TICK}</span></div></div>`).join("");
   $("#openList").innerHTML = cycle.before.open.map(r => {
     const me = r.no === inv.no;
-    return `<div class="line"${me ? ' id="mTarget"' : ""}><div class="nar"><b>INV-${r.no}</b>${CUSTOMERS[r.cust].short}</div><b class="amt">${inr(r.total)}</b>
+    return `<div class="line"${me ? ' id="mTarget"' : ""}><div class="nar"><b>INV-${r.no}</b>${esc(CUSTOMERS[r.cust].short)}</div><b class="amt">${inr(r.total)}</b>
       <div class="st-row"><span class="mst">${status(r.st, r.label)}</span>${me ? `<span class="stamp" aria-hidden="true">${p.full ? "PAID" : "PART PAID"}<small>16 DEC 2026</small></span><span class="tick">${TICK}</span>` : ""}</div></div>`;
   }).join("");
   $("#signals").innerHTML = signals();
@@ -902,12 +959,20 @@ $("#stay").addEventListener("click", () => {
   $("#autoText").textContent = "Staying on this screen. Use See updated invoices when you're done.";
   $("#stay").hidden = true;
 });
-$("#invForm").addEventListener("input", () => {
+$("#invForm").addEventListener("input", e => {
+  if (e.target.closest("#newCust")) { $("#ncHint").textContent = ""; return; }
   const g = id => $("#" + id);
+  if (g("cust").value === NEW_CUST) { openNewCustomer(); return; }
   draft.cust = g("cust").value; draft.desc = g("desc").value.trim();
   draft.base = Math.max(0, Math.round(+g("amt").value || 0)); draft.net = +g("net").value;
   draft.upi = g("oUpi").checked; draft.va = g("oVa").checked; draft.rem = g("oRem").checked;
   renderForm();
+});
+$("#ncAdd").addEventListener("click", addCustomer);
+$("#ncCancel").addEventListener("click", closeNewCustomer);
+$("#newCust").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); addCustomer(); }
+  if (e.key === "Escape") { e.preventDefault(); closeNewCustomer(); }
 });
 $("#invForm").addEventListener("submit", e => {
   e.preventDefault();
