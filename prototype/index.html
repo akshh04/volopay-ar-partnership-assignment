@@ -55,6 +55,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--ui);font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* page header */
@@ -64,6 +65,10 @@ button,input,select{font:inherit;color:inherit}
 .brand i{font:700 12px/1 var(--ui);font-style:normal;background:var(--indigo);padding:4px 8px;border-radius:var(--r-pill);letter-spacing:.02em}
 .brand span.by{font:500 13px/1.3 var(--ui);letter-spacing:0;color:#B9BBE0;margin-left:6px}
 .notice{font-size:13px;color:#C9CBEA;margin:0}
+.top-right{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.restart{cursor:pointer;background:none;color:#fff;border:1px solid #4B4A7A;border-radius:var(--r-sm);padding:6px 10px;font:600 13px/1.2 var(--ui)}
+.restart:hover{background:#25244F}
+.restart:focus-visible{outline:3px solid #8F8DFF;outline-offset:2px}
 
 /* step rail */
 .rail{max-width:1180px;margin:0 auto;padding:22px 24px 0}
@@ -77,6 +82,9 @@ button,input,select{font:inherit;color:inherit}
 .rail button[aria-current="step"]{border-bottom-color:var(--indigo)}
 .rail button[aria-current="step"] .n{background:var(--indigo);border-color:var(--indigo);color:#fff}
 .rail button.done .n{background:var(--green-tint);border-color:var(--green);color:var(--green)}
+.rail button[aria-disabled="true"]{cursor:not-allowed}
+.rail button[aria-disabled="true"] .t{color:var(--slate)}
+.rail button[aria-disabled="true"] .n{border-style:dashed}
 
 /* app panel */
 main{max-width:1180px;margin:0 auto;padding:24px 24px 64px}
@@ -86,6 +94,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
 h1{font-size:30px;line-height:1.1;font-weight:700}
 h2{font-size:20px;line-height:1.2;font-weight:700}
 h3{font-size:16px;line-height:1.3;font-weight:700}
+h1[tabindex],h2[tabindex]{outline:none}
 .muted{color:var(--slate)}
 .num{text-align:right;white-space:nowrap}
 
@@ -93,6 +102,8 @@ h3{font-size:16px;line-height:1.3;font-weight:700}
 .btn:hover{background:var(--paper)}
 .btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
 .btn.primary:hover{background:var(--indigo-deep);border-color:var(--indigo-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary:disabled:hover{background:var(--indigo);border-color:var(--indigo)}
 .btn.quiet{border-color:transparent;background:none;color:var(--indigo-deep);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
 
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);padding:3px 10px 3px 8px;font:700 12.5px/1.4 var(--ui);white-space:nowrap}
@@ -134,7 +145,11 @@ tr.fresh.fade td{background:transparent}
 .opt{display:grid;grid-template-columns:20px 1fr;gap:4px 10px;align-items:start;font-size:14px}
 .opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--indigo)}
 .opt small{grid-column:2;color:var(--slate);font-size:12.5px;line-height:1.35}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.form fieldset:disabled input,.form fieldset:disabled select{background:var(--paper);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
 .form .actions{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hint{margin:10px 0 0;font-size:13px;color:var(--saffron)}
+.sent-note{margin:8px 0 0;padding:10px 12px;border-radius:var(--r-sm);background:var(--green-tint);color:var(--green);font-size:13.5px;font-weight:600}
 
 .preview{padding:26px 28px;background:var(--paper);border-radius:0 var(--r-md) var(--r-md) 0}
 .paper{background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;padding:26px 28px;max-width:560px;margin:0 auto}
@@ -166,6 +181,7 @@ tr.fresh.fade td{background:transparent}
 .timeline{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;font-size:14px}
 .timeline li{display:grid;grid-template-columns:20px 1fr;gap:10px}
 .timeline li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);margin:7px 0 0 5px}
+.timeline li.next{color:var(--slate)}
 .timeline li.next::before{background:var(--paper);border:2px solid var(--indigo);width:11px;height:11px;margin:6px 0 0 4px}
 .cust-side{padding:28px;background:var(--paper);border-radius:0 var(--r-md) var(--r-md) 0;display:flex;flex-direction:column;align-items:center}
 .cust-cap{font-size:13px;color:var(--slate);margin:0 0 12px;align-self:flex-start}
@@ -180,6 +196,14 @@ tr.fresh.fade td{background:transparent}
 .phone .tds input{accent-color:var(--indigo);width:18px;height:18px;margin:1px 0 0}
 .phone .tds small{grid-column:2;color:var(--slate);font-size:12.5px}
 .phone .btn{width:100%;padding:13px 18px;font-size:15.5px}
+.method{border:0;margin:0 0 12px;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);border-radius:var(--r-sm)}
+.method label{position:relative;cursor:pointer}
+.method input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.method span{display:block;text-align:center;padding:8px 6px;border-radius:4px;font-weight:600;font-size:13.5px;color:var(--slate)}
+.method input:checked+span{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule-strong)}
+.method input:focus-visible+span{outline:3px solid var(--indigo);outline-offset:1px}
+.method input:disabled{cursor:not-allowed}
+.phone .va{background:var(--paper);border-radius:var(--r-sm);padding:12px 14px}
 .phone .fine{font-size:12px;color:var(--slate);margin:10px 0 0;text-align:center}
 .phone dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
 .phone dt{color:var(--slate)}.phone dd{margin:0;font-weight:600;text-align:right}
@@ -223,6 +247,7 @@ tr.fresh.fade td{background:transparent}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r-sm);font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast::before{content:"✓";margin-right:10px;color:#7CE0B4}
+.toast.warn::before{content:"!";color:#FFC27A;font-weight:800}
 
 @media (max-width:900px){
   .split,.pay-wrap,.why{grid-template-columns:1fr}
@@ -257,15 +282,18 @@ tr.fresh.fade td{background:transparent}
 <div class="top">
   <div class="top-in">
     <div class="brand"><span>volopay</span><i>AR</i><span class="by" id="by" hidden></span></div>
-    <p class="notice">Concept prototype for a partnerships assignment. Sample data, not the live product.</p>
+    <div class="top-right">
+      <p class="notice">Concept prototype for a partnerships assignment. Sample data, not the live product.</p>
+      <button type="button" class="restart" id="restart">Restart demo</button>
+    </div>
   </div>
 </div>
 
 <nav class="rail" aria-label="Demo steps">
   <ol>
-    <li><button type="button" data-go="invoices" id="r1"><span class="n">1</span><span class="t">Send an invoice</span><span class="h">Create it, add GST, send the pay link</span></button></li>
-    <li><button type="button" data-go="pay" id="r2"><span class="n">2</span><span class="t">Customer pays</span><span class="h">One link, UPI or bank transfer</span></button></li>
-    <li><button type="button" data-go="match" id="r3"><span class="n">3</span><span class="t">Payment matches itself</span><span class="h">The bank credit finds its invoice</span></button></li>
+    <li><button type="button" data-go="invoices" id="r1"><span class="n" aria-hidden="true">1</span><span class="t">Send an invoice</span><span class="sr" data-s></span><span class="h">Create it, add GST, send the pay link</span></button></li>
+    <li><button type="button" data-go="pay" id="r2"><span class="n" aria-hidden="true">2</span><span class="t">Customer pays</span><span class="sr" data-s></span><span class="h">One link, UPI or bank transfer</span></button></li>
+    <li><button type="button" data-go="match" id="r3"><span class="n" aria-hidden="true">3</span><span class="t">Payment matches itself</span><span class="sr" data-s></span><span class="h">The bank credit finds its invoice</span></button></li>
   </ol>
 </nav>
 
@@ -274,7 +302,7 @@ tr.fresh.fade td{background:transparent}
   <section class="view panel" id="v-invoices" aria-labelledby="h-inv">
     <div class="inv-head">
       <div>
-        <h1 id="h-inv">Invoices</h1>
+        <h1 id="h-inv" tabindex="-1">Invoices</h1>
         <p id="owed"></p>
       </div>
       <button type="button" class="btn primary" id="newInv">Create invoice</button>
@@ -291,8 +319,10 @@ tr.fresh.fade td{background:transparent}
   <section class="view panel" id="v-new" aria-labelledby="h-new" hidden>
     <div class="split">
       <form class="form" id="invForm" autocomplete="off">
-        <h2 id="h-new">New invoice INV-1042</h2>
-        <p class="muted" style="margin:0">Fields are prefilled. Change a number and the invoice updates.</p>
+        <h2 id="h-new" tabindex="-1">New invoice INV-1042</h2>
+        <p class="muted" style="margin:0" id="newLead">Fields are prefilled. Change a number and the invoice updates.</p>
+        <p class="sent-note" id="sentNote" hidden></p>
+        <fieldset id="fs">
         <div class="fld"><label for="cust">Customer</label>
           <select id="cust"><option>Meridian Auto Components Pvt Ltd</option><option>Harbor Lane Packaging</option><option>Greenfield Textiles LLP</option></select></div>
         <div class="row2">
@@ -307,16 +337,19 @@ tr.fresh.fade td{background:transparent}
         <div class="fld"><span class="lab">How your customer can pay</span>
           <div class="opts">
             <label class="opt"><input type="checkbox" id="oUpi" checked><span>UPI QR on the invoice</span></label>
-            <label class="opt"><input type="checkbox" id="oVa" checked><span>Bank transfer to a virtual account unique to this customer</span><small>This is what lets the payment find the invoice without anyone typing a reference.</small></label>
+            <label class="opt"><input type="checkbox" id="oVa" checked><span>Bank transfer to a virtual account unique to this invoice</span><small>This is what lets the payment find the invoice without anyone typing a reference.</small></label>
             <label class="opt"><input type="checkbox" id="oRem" checked><span>Remind them on WhatsApp and email before and after the due date</span></label>
           </div>
         </div>
+        </fieldset>
         <div class="actions">
-          <button type="submit" class="btn primary" id="sendBtn">Send invoice</button>
+          <button type="submit" class="btn primary" id="sendBtn" aria-describedby="sendHint">Send invoice</button>
+          <button type="button" class="btn primary" id="viewPay" hidden>See what the customer gets</button>
           <button type="button" class="btn quiet" id="cancelNew">Back to invoices</button>
         </div>
+        <p class="hint" id="sendHint" role="status"></p>
       </form>
-      <div class="preview" aria-label="Invoice preview">
+      <div class="preview" role="region" aria-label="Invoice preview">
         <div class="paper" id="paper"></div>
       </div>
     </div>
@@ -326,31 +359,30 @@ tr.fresh.fade td{background:transparent}
   <section class="view panel" id="v-pay" aria-labelledby="h-pay" hidden>
     <div class="pay-wrap">
       <div class="sent-side">
-        <h2 id="h-pay">Your customer gets one link</h2>
+        <h2 id="h-pay" tabindex="-1">Your customer gets one link</h2>
         <p class="muted" style="margin:0">It arrives by WhatsApp and email, so they don't need an account.</p>
         <div class="bubble"><b>WhatsApp · Kestrel Precision Works</b>
-          Hi Meridian team, invoice INV-1042 for <span data-x="total"></span> is ready. Due <span data-x="due"></span>.
+          Hi <span data-x="first"></span> team, invoice INV-1042 for <span data-x="total"></span> is ready. Due <span data-x="due"></span>.
           <span class="lnk">pay.volopay.example/inv-1042</span></div>
         <div class="mail"><span class="muted">Email subject</span><br>Invoice INV-1042 from Kestrel Precision Works, due <span data-x="due"></span></div>
-        <ul class="timeline" id="timeline">
-          <li>Invoice sent</li>
-          <li class="next">Customer pays from the link</li>
-          <li class="next">Payment matches to INV-1042</li>
-        </ul>
+        <ul class="timeline" id="timeline"></ul>
       </div>
       <div class="cust-side">
-        <p class="cust-cap">What Meridian sees on their phone</p>
+        <p class="cust-cap">What <span data-x="first"></span> sees on their phone</p>
         <div class="phone">
           <div class="from">Kestrel Precision Works Pvt Ltd</div>
           <div class="amt" id="payAmt"></div>
           <div class="due">Invoice INV-1042 · due <span data-x="due"></span></div>
           <hr>
+          <fieldset class="method" id="method"><legend class="sr">How to pay</legend>
+            <label><input type="radio" name="method" value="bank"><span>Bank transfer</span></label>
+            <label><input type="radio" name="method" value="upi"><span>UPI</span></label>
+          </fieldset>
           <div class="qr" id="qrBox"></div>
+          <dl class="va" id="vaList"></dl>
           <label class="tds"><input type="checkbox" id="tdsOn" checked><span>We deduct TDS at 2%</span><small id="tdsNote"></small></label>
           <button type="button" class="btn primary" id="payBtn"></button>
-          <p class="fine">Demo only. No real payment is made and nothing is stored.</p>
-          <hr>
-          <dl id="vaList"></dl>
+          <p class="fine" id="payFine">Demo only. No real payment is made and nothing is stored.</p>
         </div>
       </div>
     </div>
@@ -360,7 +392,7 @@ tr.fresh.fade td{background:transparent}
   <section class="view panel" id="v-match" aria-labelledby="h-match" hidden>
     <div class="match-top">
       <div>
-        <h1 id="h-match">A payment just landed</h1>
+        <h1 id="h-match" tabindex="-1">A payment just landed</h1>
         <p id="matchLead"></p>
       </div>
       <button type="button" class="btn" id="replay">Replay</button>
@@ -371,7 +403,7 @@ tr.fresh.fade td{background:transparent}
         <p class="sub">Bank credits, newest first</p>
         <div class="line is-new hold" id="credit">
           <div class="nar" id="narr"></div><b class="amt" id="crAmt"></b>
-          <div class="st"><span class="who">Meridian Auto Components</span><span id="crSt"></span></div>
+          <div class="st"><span class="who"></span><span id="crSt"></span></div>
         </div>
         <div class="line settled"><div class="nar">UPI/ref 5307…/GREENFIELD TEXTILES</div><b class="amt">₹45,000</b>
           <div class="st"><span class="who">Matched to INV-1039</span><span class="tick">✓</span></div></div>
@@ -415,8 +447,20 @@ const inr = n => "₹" + new Intl.NumberFormat("en-IN").format(Math.round(n));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-const S = { cust: "Meridian Auto Components Pvt Ltd", qty: 500, rate: 140, surf: 30000, net: 30,
-            upi: true, va: true, rem: true, status: "none", tds: true, view: "invoices" };
+/* Sample customers. "bank" is how the payer's name shows up on a bank statement line. */
+const CUSTOMERS = {
+  "Meridian Auto Components Pvt Ltd": { short: "Meridian Auto Components", first: "Meridian", bank: "MERIDIAN AUTO COMP" },
+  "Harbor Lane Packaging": { short: "Harbor Lane Packaging", first: "Harbor Lane", bank: "HARBOR LANE PKG" },
+  "Greenfield Textiles LLP": { short: "Greenfield Textiles", first: "Greenfield", bank: "GREENFIELD TEXTILES" },
+};
+const DEFAULTS = { cust: "Meridian Auto Components Pvt Ltd", qty: 500, rate: 140, surf: 30000, net: 30,
+                   upi: true, va: true, rem: true, tds: true, method: "bank" };
+/* stage: draft -> sent -> paid. matched: the match screen has played through at least once. */
+let S;
+const resetState = () => { S = { ...DEFAULTS, stage: "draft", matched: false, view: "invoices" }; };
+resetState();
+const C = () => CUSTOMERS[S.cust];
+
 const ISSUE = new Date(2026, 11, 16);
 const dateStr = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const dueDate = () => { const d = new Date(ISSUE); d.setDate(d.getDate() + S.net); return d; };
@@ -424,23 +468,24 @@ const calc = () => {
   const base = S.qty * S.rate + S.surf, gst = base * 0.18, total = base + gst, tds = base * 0.02;
   return { base, gst, total, tds, paid: S.tds ? total - tds : total };
 };
-const VA = { no: "KPW 8800 001042", ifsc: "SAMP0000001", bank: "Sample Bank (virtual account)" };
+const VA = { no: "KPW 8800 001042", ifsc: "SAMP0000001" };
+/* The way the customer pays, limited to the methods the invoice offers. */
+const method = () => (S.method === "upi" && S.upi) || !S.va ? "upi" : "bank";
 
 /* ---------- invoices list ---------- */
 const OTHERS = [
-  { no: "INV-1043", cust: "Greenfield Textiles LLP", due: "Jan 20", st: "draft", amt: 27500 },
-  { no: "INV-1041", cust: "Greenfield Textiles LLP", due: "Jan 8", st: "sent", amt: 36400 },
-  { no: "INV-1040", cust: "Harbor Lane Packaging", due: "Dec 10", st: "over", amt: 58000 },
-  { no: "INV-1039", cust: "Greenfield Textiles LLP", due: "Dec 14", st: "paid", amt: 45000 },
-  { no: "INV-1038", cust: "Harbor Lane Packaging", due: "Dec 12", st: "paid", amt: 82600 },
+  { no: "INV-1041", cust: "Greenfield Textiles LLP", due: "8 Jan", st: "sent", amt: 36400 },
+  { no: "INV-1040", cust: "Harbor Lane Packaging", due: "10 Dec", st: "over", amt: 58000 },
+  { no: "INV-1039", cust: "Greenfield Textiles LLP", due: "14 Dec", st: "paid", amt: 45000 },
+  { no: "INV-1038", cust: "Harbor Lane Packaging", due: "12 Dec", st: "paid", amt: 82600 },
 ];
-const CHIP = { paid: ["paid", "Paid · Matched"], sent: ["sent", "Sent"], over: ["over", "Overdue"], draft: ["draft", "Draft"] };
+const CHIP = { paid: ["paid", "Paid · Matched"], sent: ["sent", "Sent"], over: ["over", "Overdue"] };
 let fresh = false;
 
 function renderList() {
   const c = calc();
   const rows = [...OTHERS];
-  if (S.status !== "none") rows.unshift({ no: "INV-1042", cust: S.cust, due: dateStr(dueDate()).replace(/ \d{4}$/, ""), st: S.status === "paid" ? "paid" : "sent", amt: c.total, me: true });
+  if (S.stage !== "draft") rows.unshift({ no: "INV-1042", cust: S.cust, due: dateStr(dueDate()).replace(/ \d{4}$/, ""), st: S.stage === "paid" ? "paid" : "sent", amt: c.total, me: true });
   $("#rows").innerHTML = rows.map(r => {
     const [cls, label] = CHIP[r.st];
     return `<tr class="${r.me && fresh ? "fresh" : ""}"><td class="no">${r.no}</td><td>${r.cust}</td><td>${r.due}</td>
@@ -451,14 +496,15 @@ function renderList() {
   const over = rows.filter(r => r.st === "over").reduce((a, r) => a + r.amt, 0);
   const sum = open.reduce((a, r) => a + r.amt, 0);
   const notDue = sum - over;
-  $("#owed").innerHTML = `<b>${inr(sum)}</b> outstanding. ${over ? `<b>${inr(over)}</b> of it is overdue.` : "Nothing is overdue."}${S.status === "paid" ? " INV-1042 closed on its own." : ""}`;
+  $("#owed").innerHTML = `<b>${inr(sum)}</b> outstanding. ${over ? `<b>${inr(over)}</b> of it is overdue.` : "Nothing is overdue."}${S.stage === "paid" ? " INV-1042 closed on its own." : ""}`;
   const w = x => Math.max(sum ? (x / sum) * 100 : 0, 0);
   $("#age").innerHTML = `<i style="width:${w(notDue)}%;background:var(--indigo)"></i><i style="width:${w(over)}%;background:var(--saffron-bright)"></i>`;
   $("#age").setAttribute("aria-label", `${inr(notDue)} not yet due, ${inr(over)} overdue`);
   $("#ageKey").innerHTML = `<span><s style="background:var(--indigo)"></s>Not yet due <b>${inr(notDue)}</b></span><span><s style="background:var(--saffron-bright)"></s>Overdue <b>${inr(over)}</b></span>`;
+  $("#newInv").textContent = S.stage === "draft" ? "Create invoice" : "View INV-1042";
 }
 
-/* ---------- invoice preview ---------- */
+/* ---------- new invoice ---------- */
 function qrSvg(size) {
   const n = 25, cell = size / n; let seed = 42, out = "";
   const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
@@ -492,18 +538,56 @@ function renderPaper() {
       ${S.va ? `<dl><dt>Account</dt><dd>${VA.no}</dd><dt>IFSC</dt><dd>${VA.ifsc}</dd><dt>Name</dt><dd>Kestrel Precision Works</dd></dl>` : ""}
       </div></div>` : `<div class="payby muted">No payment method selected. Turn one on at left.</div>`}`;
 }
+function sendProblem() {
+  if (!S.upi && !S.va) return "Turn on at least one way to pay before sending.";
+  if (calc().total <= 0) return "Add an amount before sending.";
+  return "";
+}
+function syncForm() {
+  const g = id => $("#" + id);
+  g("cust").value = S.cust; g("qty").value = S.qty; g("rate").value = S.rate; g("surf").value = S.surf; g("net").value = String(S.net);
+  g("oUpi").checked = S.upi; g("oVa").checked = S.va; g("oRem").checked = S.rem;
+}
+function renderForm() {
+  const sent = S.stage !== "draft";
+  $("#fs").disabled = sent;
+  $("#h-new").textContent = sent ? `INV-1042 · ${S.stage === "paid" ? "Paid" : "Sent"}` : "New invoice INV-1042";
+  $("#newLead").hidden = sent;
+  $("#sentNote").hidden = !sent;
+  $("#sentNote").textContent = S.stage === "paid"
+    ? `Sent to ${C().short} and paid. Restart the demo to make a new one.`
+    : `Sent to ${C().short} on ${dateStr(ISSUE)}. A sent invoice can't be edited here. Restart the demo to change it.`;
+  $("#sendBtn").hidden = sent;
+  $("#viewPay").hidden = !sent;
+  const problem = sent ? "" : sendProblem();
+  $("#sendBtn").disabled = !!problem;
+  $("#sendHint").textContent = problem;
+  renderPaper();
+}
 
 /* ---------- pay screen ---------- */
 function renderPay() {
-  const c = calc();
+  const c = calc(), m = method(), paid = S.stage === "paid";
   $$("[data-x=total]").forEach(e => e.textContent = inr(c.total));
   $$("[data-x=due]").forEach(e => e.textContent = dateStr(dueDate()));
+  $$("[data-x=first]").forEach(e => e.textContent = C().first);
   $("#payAmt").textContent = inr(c.paid);
+  $("#method").hidden = !(S.upi && S.va);
+  $$("#method input").forEach(i => { i.checked = i.value === m; i.disabled = paid; });
+  $("#qrBox").innerHTML = m === "upi" ? qrSvg(132) + "<small>Scan with any UPI app. The QR carries INV-1042.</small>" : "";
+  $("#qrBox").hidden = m !== "upi";
+  $("#vaList").innerHTML = m === "bank" ? `<dt>Transfer to</dt><dd>${VA.no}</dd><dt>IFSC</dt><dd>${VA.ifsc}</dd><dt>Name</dt><dd>Kestrel Precision Works</dd>` : "";
+  $("#vaList").hidden = m !== "bank";
+  $("#tdsOn").checked = S.tds; $("#tdsOn").disabled = paid;
   $("#tdsNote").textContent = S.tds ? `${inr(c.tds)} goes to the tax department, so you pay ${inr(c.paid)} now.` : `Pay the full ${inr(c.total)}.`;
-  $("#payBtn").textContent = `Pay ${inr(c.paid)} with UPI`;
-  $("#qrBox").innerHTML = (S.upi ? qrSvg(132) + "<small>Scan with any UPI app</small>" : "");
-  $("#vaList").innerHTML = S.va ? `<dt>Or transfer to</dt><dd>${VA.no}</dd><dt>IFSC</dt><dd>${VA.ifsc}</dd><dt>Reference</dt><dd>INV-1042</dd>` : "";
-  $("#tdsOn").checked = S.tds;
+  $("#payBtn").textContent = paid ? "See how it matched" : (m === "upi" ? `Pay ${inr(c.paid)} with UPI` : `Pay ${inr(c.paid)} by bank transfer`);
+  $("#payFine").textContent = paid ? `Paid ${inr(c.paid)} on ${dateStr(ISSUE)}.` : "Demo only. No real payment is made and nothing is stored.";
+  const steps = [
+    ["Invoice sent", true],
+    [paid ? `Customer paid ${inr(c.paid)}` : "Customer pays from the link", paid],
+    [S.matched ? "Payment matched to INV-1042" : "Payment matches to INV-1042", S.matched],
+  ];
+  $("#timeline").innerHTML = steps.map(([t, d]) => `<li${d ? "" : ' class="next"'}>${t}</li>`).join("");
 }
 
 /* ---------- match screen ---------- */
@@ -513,18 +597,21 @@ const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function signals() {
   const c = calc();
+  const first = method() === "bank"
+    ? [`Virtual account matched`, `The credit came into ${VA.no}, which belongs only to INV-1042.`]
+    : [`Invoice number in the UPI note`, `The QR code put INV-1042 in the payment note, so nobody had to type it.`];
   const s = [
-    [`Virtual account matched`, `The credit came into ${VA.no}, which belongs only to INV-1042.`],
+    first,
     [S.tds ? `Amount fits after TDS` : `Amount is exact`, S.tds ? `${inr(c.total)} less 2% TDS (${inr(c.tds)}) is ${inr(c.paid)}. That is exactly what arrived.` : `${inr(c.paid)} arrived against ${inr(c.total)} due.`],
-    [`Payer name is close`, `“MERIDIAN AUTO COMP” on the bank line is Meridian Auto Components Pvt Ltd.`],
+    [`Payer name is close`, `“${C().bank}” on the bank line is ${S.cust}.`],
   ];
   return s.map(([a, b]) => `<li><span><b>${a}</b><small>${b}</small></span></li>`).join("");
 }
 function after() {
   const c = calc();
   const a = [
-    [`INV-1042 is Paid · Matched`, `Closed in the invoice list, and the reminders stop.`],
-    [`Receipt sent to Meridian`, `On WhatsApp and email.`],
+    [`INV-1042 is Paid · Matched`, S.rem ? `Closed in the invoice list, and the reminders stop.` : `Closed in the invoice list.`],
+    [`Receipt sent to ${C().first}`, `On WhatsApp and email.`],
     [`Entry ready for your books`, `Receipt voucher for ${inr(c.paid)} ready to sync to Tally or Zoho Books (sample).`],
   ];
   if (S.tds) a.push([`TDS of ${inr(c.tds)} noted`, `Held as tax credit to claim, so the books don't show a short payment.`]);
@@ -543,103 +630,136 @@ function placeWire(show) {
   $("#wireB").setAttribute("cx", x2); $("#wireB").setAttribute("cy", y2);
   if (!show) w.classList.remove("draw");
 }
+const lead = (done) => `<b>${inr(calc().paid)}</b> from ${C().first} came in ${method() === "bank" ? "by bank transfer" : "by UPI"}. ` +
+  (done ? "Three invoices were open and nobody typed a reference. It found INV-1042 on its own." : "Three invoices are open and nobody typed a reference. Watch which one it picks.");
 function matchBase() {
-  const c = calc();
-  $("#matchLead").innerHTML = `<b>${inr(c.paid)}</b> from Meridian came in through the bank. Three invoices are open and nobody typed a reference. Watch which one it picks.`;
-  $("#narr").innerHTML = `NEFT/<wbr>N3461772219/<wbr>MERIDIAN AUTO COMP/<wbr>${VA.no.replace(/ /g, "")}`;
+  const c = calc(), b = C().bank;
+  $("#matchLead").innerHTML = lead(false);
+  $("#narr").innerHTML = method() === "bank"
+    ? `NEFT/<wbr>N3461772219/<wbr>${b}/<wbr>${VA.no.replace(/ /g, "")}`
+    : `UPI/<wbr>634521907788/<wbr>${b}/<wbr>INV-1042`;
   $("#crAmt").textContent = inr(c.paid);
+  $("#mInv42 .nar").textContent = `INV-1042 · ${C().short}`;
   $("#m42Amt").textContent = inr(c.total);
   $("#signals").innerHTML = signals();
   $("#after").innerHTML = after();
 }
-function matchFinal() {
-  $("#credit").classList.remove("hold", "in"); $("#credit").classList.add("settled");
+function showMatched() {
+  $("#credit").className = "line settled";
   $("#credit .who").textContent = "Matched to INV-1042";
   $("#crSt").innerHTML = `<span class="tick">✓</span>`;
-  $("#mInv42").classList.remove("target"); $("#mInv42").classList.add("settled");
+  $("#mInv42").className = "line settled";
   $("#m42St").innerHTML = `<span class="chip paid">Paid · Matched</span>`;
   $("#why").classList.add("show");
-  S.status = "paid";
+  $("#matchLead").innerHTML = lead(true);
   placeWire(true); $("#wire").classList.add("draw");
-  markDone();
+  S.matched = true;
+  updateRail();
 }
-function runMatch() {
+function runMatch(animate) {
   timers.forEach(clearTimeout); timers = [];
-  S.status = S.status === "none" ? "sent" : (S.status === "paid" ? "sent" : S.status);
   matchBase();
+  if (!animate || reduce()) { showMatched(); return; }
   const cr = $("#credit"), inv = $("#mInv42");
   cr.className = "line is-new hold"; inv.className = "line";
-  $("#credit .who").textContent = "Meridian Auto Components";
+  $("#credit .who").textContent = C().short;
   $("#crSt").innerHTML = `<span class="chip work">Looking for a match</span>`;
   $("#m42St").innerHTML = `<span class="chip sent">Sent</span>`;
   $("#why").classList.remove("show"); $("#wire").classList.remove("draw");
-  if (reduce()) { placeWire(true); matchFinal(); return; }
   later(() => { cr.classList.remove("hold"); cr.classList.add("in"); placeWire(false); }, 350);
   later(() => { inv.classList.add("target"); placeWire(false); $("#wire").classList.add("draw"); }, 1500);
-  later(() => { cr.classList.add("settled"); cr.classList.remove("is-new"); matchFinal(); }, 2500);
+  later(showMatched, 2500);
 }
 
 /* ---------- navigation ---------- */
-const ORDER = ["invoices", "new", "pay", "match"];
+const VIEWS = ["invoices", "new", "pay", "match"];
 const STEP = { invoices: 1, new: 1, pay: 2, match: 3 };
-let reached = 1;
-function markDone() { reached = Math.max(reached, 3); updateRail(); }
+const HEAD = { invoices: "#h-inv", new: "#h-new", pay: "#h-pay", match: "#h-match" };
+const HINT = { 1: "Create it, add GST, send the pay link", 2: "One link, UPI or bank transfer", 3: "The bank credit finds its invoice" };
+const LOCKED_HINT = { 2: "Opens once you send the invoice", 3: "Opens once the customer pays" };
+const LOCKED_MSG = { pay: "Send the invoice first. Click Create invoice, then Send invoice.", match: "The customer has to pay first. Do that in step 2." };
+const unlocked = v => v === "pay" ? S.stage !== "draft" : v === "match" ? S.stage === "paid" : true;
+
 function updateRail() {
   const cur = STEP[S.view];
+  const done = { 1: S.stage !== "draft", 2: S.stage === "paid", 3: S.matched };
+  const locked = { 1: false, 2: !unlocked("pay"), 3: !unlocked("match") };
   [1, 2, 3].forEach(i => {
     const b = $("#r" + i);
-    b.classList.toggle("done", i < cur || (i === 3 && S.status === "paid" && cur === 3 && false));
-    b.querySelector(".n").textContent = (i < cur) ? "✓" : String(i);
+    b.classList.toggle("done", done[i]);
+    b.setAttribute("aria-disabled", String(locked[i]));
+    b.querySelector(".n").textContent = done[i] ? "✓" : String(i);
+    b.querySelector(".h").textContent = locked[i] ? LOCKED_HINT[i] : HINT[i];
+    b.querySelector("[data-s]").textContent = done[i] ? " (done)" : locked[i] ? " (not available yet)" : "";
     if (i === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
   });
 }
 function go(view, opts = {}) {
-  if (!ORDER.includes(view)) view = "invoices";
+  if (!VIEWS.includes(view)) view = "invoices";
+  /* A link straight to a later step opens the furthest step you can actually be on. */
+  if (!unlocked(view)) view = unlocked("pay") ? "pay" : "invoices";
   timers.forEach(clearTimeout); timers = [];
   S.view = view;
-  ORDER.forEach(v => $("#v-" + v).hidden = v !== view);
+  VIEWS.forEach(v => $("#v-" + v).hidden = v !== view);
   if (view === "invoices") renderList();
-  if (view === "new") { renderPaper(); }
-  if (view === "pay") { if (S.status === "none") S.status = "sent"; renderPay(); }
-  if (view === "match") { if (S.status === "none") S.status = "sent"; runMatch(); }
+  if (view === "new") renderForm();
+  if (view === "pay") renderPay();
+  if (view === "match") runMatch(!S.matched);
   updateRail();
-  if (!opts.noHash && location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
+  if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
   if (!opts.keepScroll) window.scrollTo({ top: 0 });
-  document.title = "Volopay AR: concept prototype";
+  if (opts.focus) $(HEAD[view]).focus({ preventScroll: true });
 }
-function toast(msg) {
-  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800);
+function toast(msg, warn = false) {
+  const t = $("#toast"); t.textContent = msg; t.classList.toggle("warn", warn); t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 3200);
 }
 
-$$("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
-$("#newInv").addEventListener("click", () => go("new"));
-$("#cancelNew").addEventListener("click", () => go("invoices"));
-$("#toList").addEventListener("click", () => { fresh = true; go("invoices"); });
-$("#replay").addEventListener("click", () => { S.status = "sent"; runMatch(); });
-$("#invForm").addEventListener("input", e => {
+$$(".rail [data-go]").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.go;
+  if (!unlocked(v)) { toast(LOCKED_MSG[v], true); return; }
+  go(v, { focus: true });
+}));
+$("#newInv").addEventListener("click", () => go("new", { focus: true }));
+$("#cancelNew").addEventListener("click", () => go("invoices", { focus: true }));
+$("#viewPay").addEventListener("click", () => go("pay", { focus: true }));
+$("#toList").addEventListener("click", () => { fresh = true; go("invoices", { focus: true }); });
+$("#replay").addEventListener("click", () => runMatch(true));
+$("#restart").addEventListener("click", () => {
+  timers.forEach(clearTimeout); timers = [];
+  resetState(); fresh = false; syncForm();
+  go("invoices", { focus: true });
+  toast("Demo restarted");
+});
+$("#invForm").addEventListener("input", () => {
+  if (S.stage !== "draft") return;
   const g = id => $("#" + id);
   S.cust = g("cust").value; S.qty = Math.max(0, +g("qty").value || 0); S.rate = Math.max(0, +g("rate").value || 0);
   S.surf = Math.max(0, +g("surf").value || 0); S.net = +g("net").value;
   S.upi = g("oUpi").checked; S.va = g("oVa").checked; S.rem = g("oRem").checked;
-  renderPaper();
+  renderForm();
 });
 $("#invForm").addEventListener("submit", e => {
   e.preventDefault();
-  S.status = "sent";
-  toast("Invoice sent to " + S.cust.replace(/ (Pvt Ltd|LLP)$/, ""));
-  go("pay");
+  if (S.stage !== "draft" || sendProblem()) return;
+  S.stage = "sent";
+  toast("Invoice sent to " + C().short);
+  go("pay", { focus: true });
 });
-$("#tdsOn").addEventListener("change", e => { S.tds = e.target.checked; renderPay(); });
+$("#tdsOn").addEventListener("change", e => { if (S.stage === "paid") return; S.tds = e.target.checked; renderPay(); });
+$("#method").addEventListener("change", e => { if (S.stage === "paid") return; S.method = e.target.value; renderPay(); });
 $("#payBtn").addEventListener("click", () => {
+  if (S.stage === "paid") { go("match", { focus: true }); return; }
+  S.stage = "paid"; S.matched = false;
   toast("Payment received: " + inr(calc().paid));
-  go("match");
+  go("match", { focus: true });
 });
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h !== S.view) go(h, { noHash: true }); });
-let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (S.view === "match") { placeWire(true); } }, 120); });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h !== S.view) go(h); });
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (S.view === "match") placeWire(true); }, 120); });
 
 if (PARTNER.name) { const by = $("#by"); by.textContent = "Offered by " + PARTNER.name; by.hidden = false; }
-go(location.hash.slice(1) || "invoices", { noHash: true, keepScroll: true });
+syncForm();
+go(location.hash.slice(1) || "invoices", { keepScroll: true });
 </script>
 </body>
 </html>

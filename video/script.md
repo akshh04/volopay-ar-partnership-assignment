@@ -43,7 +43,7 @@ Face the camera for the first sentence of B1 and the whole of B3.
 > We built something to fix that.
 
 ### B2. The product (1:20, about 170 words)
-**On screen:** prototype tab, then brochure tab. Click through the three steps in the rail at the top. Do not rush the match screen. Let the animation finish.
+**On screen:** prototype tab, then brochure tab. Click **Restart demo** (top right) before each take. Then click **Create invoice**, **Send invoice**, and **Pay … by bank transfer**. The rail at the top ticks off each step as you go. Steps 2 and 3 stay locked until you get there. Keep "Bank transfer" selected so the match uses the virtual account, as the script says. Do not rush the match screen. Let the animation finish.
 
 > This is a clickable prototype, with sample data.
 > Step one: send an invoice. I add a customer, an amount, GST. The preview updates live. I send it, and the customer gets a pay link on WhatsApp and email.
