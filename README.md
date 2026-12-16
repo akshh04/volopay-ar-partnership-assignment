@@ -7,7 +7,7 @@ Number one partner: **CFO Bridge** (Srinivasan V Swamy, Founder).
 |---|---|---|---|
 | 1 | Video script (record this) | [`video/script.md`](video/script.md) | Your recording link (Loom, Drive or YouTube unlisted) |
 | 2 | Partner plan, one page | [`docs/plan.pdf`](docs/plan.pdf) (source: `docs/plan.src.html`) | Upload the PDF to Drive, link sharing on |
-| 3 | Partner list, 25 firms | [`partner-list/partner_list.xlsx`](partner-list/partner_list.xlsx) and `.csv` | Import into Google Sheets, link sharing on |
+| 3 | Partner list, 25 firms | [`partner-list/partner_list.xlsx`](partner-list/partner_list.xlsx) and `.csv` | Google Sheet: https://docs.google.com/spreadsheets/d/1qVnkoK81C5ofwaJHYPZQjDQdWL8uTtGyfCeJ-RV39_o/edit?usp=sharing |
 | 4 | Brochure for CFO Bridge, 2 pages | [`docs/brochure.pdf`](docs/brochure.pdf) (source: `docs/brochure.src.html`) | Upload the PDF to Drive, link sharing on |
 | 5 | Clickable prototype | [`index.html`](index.html) at the repo root (same file as `prototype/index.html`), one offline file | GitHub Pages link: https://akshh04.github.io/volopay-ar-partnership-assignment/ |
 

@@ -150,7 +150,7 @@ EXCLUDED = [
  ("Deloitte South Asia", "Mumbai", "Removed from the main list: Big Four, enterprise clients, builds its own platforms. Not a realistic partner for an SME product."),
  ("Lodha & Co", "Delhi / Kolkata", "Founder and current leader not confirmed."),
  ("KNAV India", "Mumbai", "No managing partner found in public results."),
- ("Sattra; CNK & Associates", "Chennai / Mumbai", "Named on Zoho and Tally pages, but I could not confirm the people named."),
+ ("Sattra", "Chennai", "Named on Zoho and Tally partner pages, but I could not confirm the people named."),
 ]
 
 def tier(total):
