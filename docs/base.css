@@ -1,0 +1,21 @@
+/* Shared tokens for the plan and brochure. Same palette and type as the prototype. */
+:root{
+  --paper:#F5F6FB; --surface:#fff; --ink:#16153A; --slate:#5F6480; --rule:#E2E4F0; --rule-strong:#CDD0E3;
+  --indigo:#4A47F0; --indigo-deep:#3733C9; --indigo-tint:#ECEBFF;
+  --green:#0B7F57; --green-tint:#E2F5EC; --saffron:#B85F00; --saffron-bright:#E8861A; --saffron-tint:#FFF0DB;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+  --ui:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:400 9.4pt/1.45 var(--ui);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;font-weight:700}
+p{margin:0}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+.wordmark{font:800 15pt/1 var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.wordmark i{font:700 7.5pt/1 var(--ui);font-style:normal;background:var(--indigo);color:#fff;padding:3px 6px;border-radius:99px}
+.muted{color:var(--slate)}
+.src{font-size:7pt;line-height:1.4;color:var(--slate)}
+.src a{color:var(--slate)}
