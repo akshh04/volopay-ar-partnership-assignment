@@ -94,6 +94,7 @@ for row in x.iter_rows(min_row=2):
 n = wb.create_sheet("Notes")
 for r in [
  ["Method", "Contacts were found through public web search only. For each, I looked for the person and role on a firm page or press item, then for a LinkedIn profile URL that appeared in a LinkedIn search result. No one was contacted and no LinkedIn account was used."],
+ ["Re-verified", "All 25 LinkedIn URLs were checked again on 16 Dec 2026: each exact URL appeared in a LinkedIn search result under the contact's name and firm. Four titles were corrected that day (Treelife, BDO India, Pipara & Co, AKM Global note)."],
  ["Please re-check", "Titles change. Open each LinkedIn link before the video and confirm the role. Rows marked Medium confidence have a specific flag in the Confidence column."],
  ["Client counts", "Figures such as '500+ clients' and '10,000+ businesses' come from the firms' own sites or interviews and are not independently audited."],
 ]: n.append(r)
