@@ -148,7 +148,7 @@ tr.fresh.fade td{background:transparent}
 .fld input[type=number],.fld input[type=text],.fld select{border:1.5px solid var(--rule-strong);background:var(--sheet);border-radius:4px;padding:9px 12px;width:100%;min-height:44px;font-size:16px}
 .fld input:focus,.fld select:focus{border-color:var(--ink)}
 .form fieldset:disabled input,.form fieldset:disabled select{background:var(--wash);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .opts{display:grid;gap:10px;margin-top:6px}
 .opt{display:grid;grid-template-columns:20px 1fr;gap:3px 10px;align-items:start;font-size:15px}
 .opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink)}
@@ -227,6 +227,16 @@ tr.fresh.fade td{background:transparent}
 .phone .due-lab{font-size:14px;color:var(--graphite);margin-top:10px}
 .phone .amt.small{font-size:34px}
 .payfld{margin:0 0 14px}
+.amt-echo{font-size:13.5px;color:var(--graphite);margin:2px 0 0}
+.amt-echo b{color:var(--ink);font-weight:600}
+.phone .breakdown{margin:0 0 16px;display:grid;grid-template-columns:1fr auto;gap:4px 0;font-size:14.5px}
+.breakdown dd{padding-left:14px}
+.breakdown dt{color:var(--graphite)}
+.breakdown dd{margin:0;text-align:right;font-weight:500}
+.breakdown .sum{border-top:1px solid var(--rule);padding-top:6px;margin-top:2px}
+.breakdown dt.sum{color:var(--ink);font-weight:600}
+.breakdown dd.sum{font-weight:700}
+.breakdown .minus{color:var(--red)}
 .payfld input{border:1.5px solid var(--rule-strong);border-radius:4px;padding:9px 12px;width:100%;min-height:48px;font-size:20px;font-weight:600;font-stretch:110%}
 .payfld input:focus{border-color:var(--ink)}
 .payfld input:disabled{background:var(--wash);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
@@ -385,7 +395,7 @@ tr.fresh.fade td{background:transparent}
         </div>
         <div class="fld"><label for="desc">What it's for</label><input id="desc" type="text" maxlength="80"></div>
         <div class="row2">
-          <div class="fld"><label for="amt">Amount before GST (₹)</label><input id="amt" type="number" min="1" step="1" inputmode="numeric"></div>
+          <div class="fld"><label for="amt">Amount before GST (₹)</label><input id="amt" type="number" min="1" step="1" inputmode="numeric" aria-describedby="amtEcho"><p class="amt-echo" id="amtEcho" aria-live="polite"></p></div>
           <div class="fld"><label for="net">Payment terms</label>
             <select id="net"><option value="15">Net 15</option><option value="30" selected>Net 30</option><option value="45">Net 45</option></select></div>
         </div>
@@ -436,6 +446,7 @@ tr.fresh.fade td{background:transparent}
           <div class="qr" id="qrBox"></div>
           <dl class="va" id="vaList"></dl>
           <label class="tds"><input type="checkbox" id="tdsOn" checked><span>We deduct TDS at 2%</span><small id="tdsNote"></small></label>
+          <dl class="breakdown" id="payBreak" aria-label="How this payment is worked out"></dl>
           <div class="fld payfld"><label for="payIn">Amount you pay now (₹)</label>
             <input id="payIn" type="number" min="1" step="1" inputmode="numeric" aria-describedby="payMax payHint">
             <small id="payMax"></small><p class="hint" id="payHint" role="status"></p></div>
@@ -521,9 +532,10 @@ const shortDate = d => dateStr(d).replace(/ \d{4}$/, "");
 const dueOf = inv => { const d = new Date(ISSUE); d.setDate(d.getDate() + inv.net); return d; };
 const vaNo = no => `KPW 8800 00${no}`;
 const GST_RATE = 0.18, TDS_RATE = 0.02;
-/* With TDS, the customer keeps back 2% of the taxable part of whatever they settle.
-   So the cash they send is this share of the amount it settles (₹1,16,000 settles ₹1,18,000). */
-const NET = (1 + GST_RATE - TDS_RATE) / (1 + GST_RATE);
+/* TDS is 2% of the taxable value (GST is not part of it): ₹20,000 taxable means ₹400 TDS.
+   A part payment carries its share of that TDS, in proportion to what it settles. */
+const tdsTotal = inv => Math.round(inv.base * TDS_RATE);
+const tdsLeft = inv => tdsTotal(inv) - inv.payments.reduce((a, p) => a + p.tds, 0);
 function taxOf(base, cust) {
   if (CUSTOMERS[cust].state === SELLER.state) {
     const half = Math.round(base * GST_RATE / 2);
@@ -563,11 +575,12 @@ const labelOf = (st, bal, due) => st === "part" ? `Part paid, ${inr(bal)} due` :
 /* What a payment of `cash` does to an invoice. */
 function quote(inv, cash, tds) {
   const B = balance(inv);
-  const max = tds ? Math.round(B * NET) : B;
+  const T = tds ? Math.max(0, tdsLeft(inv)) : 0;     /* TDS still to be deducted on this invoice */
+  const max = B - T;                                  /* cash that settles everything still due */
   const c = Math.round(cash);
   if (!(c > 0)) return { ok: false, max, msg: "Enter the amount you're paying." };
-  if (c > max) return { ok: false, max, msg: `That's more than the ${inr(max)} due${tds ? " after TDS" : ""}.` };
-  const settled = c === max ? B : Math.min(B, tds ? Math.round(c / NET) : c);
+  if (c > max) return { ok: false, max, msg: `That's more than the ${inr(max)} due${T ? " after TDS" : ""}.` };
+  const settled = c === max ? B : Math.min(B - 1, Math.round(c * B / max));
   return { ok: true, max, cash: c, settled, tds: settled - c, full: settled >= B, left: B - settled };
 }
 
@@ -639,6 +652,20 @@ function renderPaper() {
       ${d.va ? `<dl><dt>Account</dt><dd>${vaNo(nextNo)}</dd><dt>IFSC</dt><dd>SAMP0000001</dd><dt>Name</dt><dd>Kestrel Precision Works</dd></dl>` : ""}
       </div></div>` : `<div class="payby muted">No payment method selected. Turn one on at left.</div>`}`;
 }
+/* 20000 -> "twenty thousand", 200000 -> "two lakh": makes a slip of one digit easy to see. */
+function inWords(n) {
+  const ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  const tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  const two = x => x < 20 ? ones[x] : tens[Math.floor(x / 10)] + (x % 10 ? "-" + ones[x % 10] : "");
+  const three = x => (x >= 100 ? ones[Math.floor(x / 100)] + " hundred" + (x % 100 ? " " : "") : "") + (x % 100 ? two(x % 100) : "");
+  if (!n) return "zero";
+  const parts = [], cr = Math.floor(n / 1e7), lk = Math.floor(n / 1e5) % 100, th = Math.floor(n / 1e3) % 100, rest = n % 1000;
+  if (cr) parts.push((cr >= 1000 ? inWords(cr) : three(cr)) + " crore");
+  if (lk) parts.push(two(lk) + " lakh");
+  if (th) parts.push(two(th) + " thousand");
+  if (rest) parts.push(three(rest));
+  return parts.join(" ");
+}
 function sendProblem() {
   if (!$("#newCust").hidden) return "Add the new customer, or cancel, before sending.";
   if (!draft.upi && !draft.va) return "Turn on at least one way to pay before sending.";
@@ -684,6 +711,10 @@ function addCustomer() {
 }
 function renderForm() {
   $("#h-new").textContent = `New invoice INV-${nextNo}`;
+  const t = taxOf(draft.base, draft.cust);
+  $("#amtEcho").innerHTML = draft.base > 0
+    ? `<b>${inr(draft.base)}</b> (${inWords(draft.base)} rupees) before GST. With GST: <b>${inr(draft.base + t.gst)}</b>.`
+    : "";
   const problem = sendProblem();
   $("#sendBtn").disabled = !!problem;
   $("#sendHint").textContent = problem;
@@ -717,10 +748,23 @@ function renderPay() {
   $("#timeline").innerHTML = steps.map(([t, d]) => d ? `<li>${TICK}<span>${t}</span></li>` : `<li class="next"><span>${t}</span></li>`).join("");
   updatePay();
 }
+function renderBreakdown(inv, q, before) {
+  const t = taxOf(inv.base, inv.cust), done = inv.total - before;
+  const row = (k, v, cls = "") => `<dt class="${cls}">${k}</dt><dd class="${cls}">${v}</dd>`;
+  let h = row("Taxable value", inr(inv.base)) + row("GST 18%", inr(t.gst)) + row("Invoice total", inr(inv.total), "sum");
+  if (done > 0) h += row("Already settled", "− " + inr(done), "minus");
+  if (q && q.ok) {
+    if (q.tds) h += row(`TDS, 2% of taxable value${q.full ? "" : " (share for this payment)"}`, "− " + inr(q.tds), "minus");
+    h += row("You pay now", inr(q.cash), "sum");
+    if (q.left > 0) h += row("Still due after this", inr(q.left));
+  }
+  $("#payBreak").innerHTML = h;
+}
 function updatePay() {
   const inv = cur(), m = methodOf(inv);
   if (cycle.stage === "paid") {
     const p = cycle.pay;
+    renderBreakdown(inv, p, cycle.before.bal);
     $("#payIn").value = p.cash;
     $("#payMax").textContent = p.full ? "Paid in full." : `Part payment. ${inr(p.left)} is still due.`;
     $("#payHint").textContent = "";
@@ -730,10 +774,11 @@ function updatePay() {
     return;
   }
   const q = quote(inv, +$("#payIn").value, cycle.tds);
+  renderBreakdown(inv, q, balance(inv));
   $("#payMax").textContent = `Up to ${inr(q.max)}${cycle.tds ? " after TDS" : ""}. Pay less to pay part now.`;
   $("#payHint").textContent = q.ok ? "" : q.msg;
   $("#tdsNote").textContent = !cycle.tds ? "Pay without deducting TDS."
-    : q.ok ? `${inr(q.tds)} goes to the tax department, so paying ${inr(q.cash)} settles ${inr(q.settled)}.`
+    : q.ok ? "Deducted from what you pay, as shown below."
     : "2% of the taxable value goes to the tax department.";
   $("#payBtn").disabled = !q.ok;
   $("#payBtn").textContent = q.ok ? `Pay ${inr(q.cash)} ${m === "upi" ? "with UPI" : "by bank transfer"}` : "Pay";
@@ -786,7 +831,7 @@ function signals() {
   const amount = !p.full
     ? [`Part payment`, `${inr(p.cash)}${p.tds ? ` plus ${inr(p.tds)} TDS` : ""} settles ${inr(p.settled)} of the ${inr(B)} due. ${inr(p.left)} is still due.`]
     : p.tds
-      ? [`Amount fits after TDS`, `${inr(B)} due, less 2% TDS on the taxable part (${inr(p.tds)}), is ${inr(p.cash)}. That is exactly what arrived.`]
+      ? [`Amount fits after TDS`, `${inr(B)} due, less TDS of ${inr(p.tds)} (${inv.payments.length > 1 ? "the rest of the" : ""} 2% of the ${inr(inv.base)} taxable value), is ${inr(p.cash)}. That is exactly what arrived.`.replace("( 2%", "(2%")]
       : [`Amount is exact`, `${inr(p.cash)} arrived against ${inr(B)} due.`];
   const s = [first, amount, [`Payer name is close`, `“${c.bank}” on the bank line is ${esc(inv.cust)}.`]];
   return s.map(([a, b]) => `<li>${TICK}<span><b>${a}</b><small>${b}</small></span></li>`).join("");
@@ -968,6 +1013,8 @@ $("#invForm").addEventListener("input", e => {
   draft.upi = g("oUpi").checked; draft.va = g("oVa").checked; draft.rem = g("oRem").checked;
   renderForm();
 });
+$("#amt").addEventListener("focus", e => e.target.select());
+$("#payIn").addEventListener("focus", e => e.target.select());
 $("#ncAdd").addEventListener("click", addCustomer);
 $("#ncCancel").addEventListener("click", closeNewCustomer);
 $("#newCust").addEventListener("keydown", e => {

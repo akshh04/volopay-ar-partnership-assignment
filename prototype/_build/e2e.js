@@ -51,7 +51,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await p.fill('#payIn', '0');
   ok(await p.locator('#payBtn').isDisabled(), 'zero payment is refused');
   await p.fill('#payIn', '50000');
-  ok((await txt('#payBtn')) === 'Pay ₹50,000 by bank transfer' && (await txt('#tdsNote')).includes('₹862') && (await txt('#tdsNote')).includes('₹50,862'), 'part payment ₹50,000 + ₹862 TDS settles ₹50,862');
+  { const br = (await txt('#payBreak')).replace(/\s+/g, ' '); ok((await txt('#payBtn')) === 'Pay ₹50,000 by bank transfer' && br.includes('− ₹862') && br.includes('You pay now ₹50,000') && br.includes('Still due after this ₹67,138'), 'part payment ₹50,000 + ₹862 TDS settles ₹50,862, leaving ₹67,138: ' + br); }
   await p.screenshot({ path: SH + 'p_pay.png' });
   await p.click('#payBtn'); await p.waitForTimeout(3300);
   ok(await view() === 'match' && await rail() === '1d 2d 3d*', 'after match: all three ticked');
@@ -121,6 +121,58 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   ok((await txt('#paper')).includes('<img src=x') && (await txt('#paper')).includes('IGST 18%') && await p.evaluate(() => window.__x === undefined), 'a name with markup is shown as text, never run; other state gets IGST');
   await p.click('#cancelNew'); await p.waitForTimeout(150);
   ok((await p.title()).includes('Accounts Receivable') && (await txt('.brand')).includes('Prepared for CFO Bridge'), 'product named Accounts Receivable, prepared for CFO Bridge');
+
+  // ----- calculation matrix: every figure checked against an independent calculation -----
+  const ind = n => '₹' + new Intl.NumberFormat('en-IN').format(n);
+  const CASES = [[20000, 'Meridian Auto Components Pvt Ltd'], [20000, 'Harbor Lane Packaging'], [102000, 'Meridian Auto Components Pvt Ltd'],
+    [100000, 'Harbor Lane Packaging'], [1, 'Meridian Auto Components Pvt Ltd'], [333, 'Harbor Lane Packaging'], [99999, 'Greenfield Textiles LLP'],
+    [1234567, 'Meridian Auto Components Pvt Ltd'], [250000, 'Harbor Lane Packaging'], [75050, 'Greenfield Textiles LLP']];
+  for (const [base, cust] of CASES) {
+    const local = cust === 'Harbor Lane Packaging';
+    const gst = local ? 2 * Math.round(base * 0.09) : Math.round(base * 0.18), total = base + gst, tds = Math.round(base * 0.02), net = total - tds;
+    const q = await b.newPage(); await q.goto(URL); await q.click('#newInv');
+    await q.selectOption('#cust', cust);
+    await q.click('#amt'); await q.keyboard.type(String(base));            // typing after a click replaces the prefilled amount
+    const pp = await q.locator('#paper').innerText(), echo = await q.locator('#amtEcho').innerText();
+    const taxOk = local ? (pp.includes('CGST 9%') && pp.includes('SGST 9%') && pp.includes(ind(gst / 2))) : (pp.includes('IGST 18%') && pp.includes(ind(gst)));
+    const previewOk = await q.inputValue('#amt') === String(base) && pp.includes('Taxable value\t' + ind(base)) && taxOk && pp.includes('Amount due\t' + ind(total)) && echo.includes(ind(base)) && echo.includes(ind(total));
+    await q.click('#sendBtn'); await q.waitForTimeout(100);
+    const br = (await q.locator('#payBreak').innerText()).replace(/\s+/g, ' ');
+    const payOk = (await q.locator('#payDue').innerText()) === ind(total) && await q.inputValue('#payIn') === String(net)
+      && br.includes('Taxable value ' + ind(base)) && br.includes('GST 18% ' + ind(gst)) && br.includes('Invoice total ' + ind(total)) && (tds ? br.includes('− ' + ind(tds)) : true) && br.includes('You pay now ' + ind(net))
+      && (await q.locator('#payBtn').innerText()).includes(ind(net));
+    await q.uncheck('#tdsOn'); await q.waitForTimeout(50);
+    const noTdsOk = await q.inputValue('#payIn') === String(total) && !(await q.locator('#payBreak').innerText()).includes('TDS');
+    ok(previewOk && payOk && noTdsOk, `${ind(base)} ${local ? 'CGST+SGST' : 'IGST'}: GST ${ind(gst)}, total ${ind(total)}, TDS ${ind(tds)}, customer pays ${ind(net)}` + (previewOk ? '' : ' [preview wrong: ' + pp.replace(/\s+/g, ' ').slice(0, 300) + ']') + (payOk ? '' : ' [pay screen wrong: ' + br.replace(/\s+/g, ' ') + ']') + (noTdsOk ? '' : ' [no-TDS wrong]'));
+    await q.close();
+  }
+  { // the reported case, paid in full, through to the match screen and back to the list
+    const q = await b.newPage(); await q.goto(URL); await q.click('#newInv'); await q.click('#amt'); await q.keyboard.type('20000');
+    await q.click('#sendBtn'); await q.click('#payBtn'); await q.waitForTimeout(3300);
+    const sig = await q.locator('#signals').innerText(), lead = await q.locator('#matchLead').innerText();
+    ok(lead.includes('₹23,200') && sig.includes('₹23,600 due, less TDS of ₹400 (2% of the ₹20,000 taxable value), is ₹23,200'), 'reported case: ₹20,000 invoice, ₹23,600 total, ₹400 TDS, ₹23,200 received and matched');
+    await q.click('#toList'); await q.waitForTimeout(200);
+    ok((await q.locator('#rows tr', { hasText: 'INV-1042' }).innerText()).includes('₹23,600') && (await q.locator('#rows tr', { hasText: 'INV-1042' }).innerText()).includes('Paid and matched'), 'list shows INV-1042 at ₹23,600, paid');
+    await q.close();
+  }
+  { // a one-digit slip is visible before sending
+    const q = await b.newPage(); await q.goto(URL); await q.click('#newInv'); await q.fill('#amt', '200000');
+    ok((await q.locator('#amtEcho').innerText()).includes('two lakh rupees') && (await q.locator('#amtEcho').innerText()).includes('₹2,36,000'), '200000 is spelled out as two lakh, with ₹2,36,000 incl. GST');
+    await q.fill('#amt', '20000');
+    ok((await q.locator('#amtEcho').innerText()).includes('twenty thousand rupees'), '20000 is spelled out as twenty thousand');
+    await q.close();
+  }
+  { // part payments: TDS shares add up to exactly 2% of the taxable value
+    const q = await b.newPage(); await q.goto(URL); await q.click('#newInv'); await q.fill('#amt', '20000'); await q.click('#sendBtn');
+    await q.fill('#payIn', '10000'); await q.click('#payBtn'); await q.waitForTimeout(300);
+    const p1 = await q.evaluate(() => cycle.pay); await q.click('#toList');
+    await q.locator('#rows tr', { hasText: 'INV-1042' }).locator('[data-open]').click(); await q.waitForTimeout(100);
+    const due2 = await q.inputValue('#payIn'); await q.click('#payBtn'); await q.waitForTimeout(300);
+    const p2 = await q.evaluate(() => cycle.pay);
+    ok(p1.cash + p2.cash === 23200 && p1.tds + p2.tds === 400 && p1.settled + p2.settled === 23600 && p2.full,
+      `two payments on ₹23,600: cash ${p1.cash} + ${p2.cash} = 23,200, TDS ${p1.tds} + ${p2.tds} = 400, settled ${p1.settled} + ${p2.settled} = 23,600 (second prefilled ${due2})`);
+    await q.close();
+  }
 
   // ----- mobile -----
   const m = await b.newPage({ viewport: { width: 390, height: 844 } }); m.on('pageerror', e => errs.push(String(e)));
