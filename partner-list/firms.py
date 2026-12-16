@@ -14,14 +14,14 @@ Total /20.  High >= 16, Medium 12-15, Low <= 11.
 
 FIRMS = [
  dict(firm="CFO Bridge", city="Mumbai", kind="Shared / fractional CFO firm",
-  why="Shared-CFO firm serving SMEs and startups since 2012. Its own LinkedIn page cites 550+ client engagements across India, the UAE and the USA (self-reported); YourStory reported 350+ clients in 2020 and 500+ in 2024, across manufacturing, services and trading. Services include bookkeeping, cash flow and working capital, so collections sit inside its CFOs' remit. LinkedIn posts from the founder say CFO Bridge and Contetra (finance operations, bookkeeping, ERP, technical accounting) became one firm in November 2026, so it is rebuilding its service catalogue now. No new brand name or press release found: confirm before use.",
+  why="Shared-CFO firm serving SMEs and startups since 2012. Its own LinkedIn page cites 550+ client engagements across India, the UAE and the USA (self-reported); YourStory reported 350+ clients in 2020 and 500+ in 2024, across manufacturing, services and trading. Services include bookkeeping, cash flow and working capital, so collections sit inside its CFOs' remit. CFO Bridge's own website and the founder's LinkedIn post say CFO Bridge and Contetra (a finance-transformation and technical-accounting firm founded in 2017) combined into one firm in November 2026, with 45+ CFOs and 50+ finance professionals; the website still uses the CFO Bridge name. No independent press coverage found.",
   name="Srinivasan V Swamy", role="Founder", url="https://in.linkedin.com/in/srinivasanvswamy",
   source="LinkedIn result titled 'Srinivasan V Swamy - Founder, CFO Bridge'; YourStory interviews (2020, 2024)", conf="High",
   S=5, A=5, R=4, C=5),
  dict(firm="Patron Accounting LLP", city="Pune (serves Mumbai, Gurugram, Hyderabad)", kind="Cloud accounting and compliance firm",
-  why="CA-managed bookkeeping, tax and compliance for SMEs, built around Zoho Books and Tally-to-Zoho migrations. Its own site claims 10,000+ businesses (self-reported) and has a 'partner with us' page, so it already works through channels.",
-  name="Sundram Gupta", role="Founder", url="https://www.linkedin.com/in/sundram-gupta-0a266117/",
-  source="patronaccounting.com 'Meet our founder' page; LinkedIn result 'Sundram Gupta - Patron Accounting LLP'", conf="High",
+  why="CA-managed bookkeeping, tax and compliance for SMEs, built around Zoho Books and Tally-to-Zoho migrations. Its own pages cite 5,000+ and, elsewhere, 25,000+ businesses served (self-reported and inconsistent), and it has a 'partner with us' page, so it already works through channels.",
+  name="Sundram Gupta", role="Founder and Managing Partner", url="https://www.linkedin.com/in/sundram-gupta-0a266117/",
+  source="patronaccounting.com 'Meet our founder' page (founded July 2019) and author page 'Founder & Managing Partner'; LinkedIn result 'Sundram Gupta - Patron Accounting LLP'", conf="High",
   S=5, A=5, R=3, C=4),
  dict(firm="SuperCFO", city="Mumbai", kind="Virtual / fractional CFO firm",
   why="Founded 2008 and describes itself as India's pioneer in fractional CFO services. Serves clients from pre-seed to public companies, with offices in India and Singapore. Founder is also building an AI finance product (FinPera), so he is likely to engage with new finance tech.",

@@ -297,6 +297,8 @@ tr.fresh.fade td{background:transparent}
 .why li small{display:block;color:var(--graphite);font-size:14px;line-height:1.4}
 .why .foot{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
 
+.about{max-width:1180px;margin:-48px auto 0;padding:0 24px 40px;font-size:13.5px;color:var(--graphite)}
+.about p{margin:0;max-width:88ch}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:4px;font-size:15.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.warn{box-shadow:inset 4px 0 0 var(--hl);padding-left:22px}
@@ -494,6 +496,8 @@ tr.fresh.fade td{background:transparent}
     </div>
   </section>
 </main>
+
+<footer class="about"><p>Volopay's brief for Accounts Receivable covers sending invoices, getting paid faster and matching each payment to the right invoice. Everything else this concept shows is proposed, not a confirmed Volopay feature: a virtual account per invoice, UPI QR, WhatsApp reminders, TDS handling, part payments and receipt sync to Tally and Zoho Books.</p></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -843,7 +847,7 @@ function after() {
       ? [`INV-${inv.no} is paid and matched`, inv.rem ? `Closed in the invoice list, and the reminders stop.` : `Closed in the invoice list.`]
       : [`INV-${inv.no} is part paid`, `${inr(p.left)} is still due.${inv.rem ? " Reminders continue for the balance." : ""}`],
     [`Receipt sent to ${esc(first)}`, `For ${inr(p.cash)}, on WhatsApp and email.`],
-    [`Entry ready for your books`, `Receipt voucher for ${inr(p.cash)} ready to sync to Tally or Zoho Books (sample).`],
+    [`Entry ready for your books`, `Receipt voucher for ${inr(p.cash)} ready to sync to Tally or Zoho Books (proposed).`],
   ];
   if (p.tds) a.push([`TDS of ${inr(p.tds)} noted`, `Held as tax credit to claim, so the books don't show a short payment.`]);
   return a.map(([x, y]) => `<li>${TICK}<span><b>${x}</b><small>${y}</small></span></li>`).join("");

@@ -1,6 +1,6 @@
 # Video script: record alone, one take per part
 
-About 580 spoken words, which is roughly 4:28 at 130 words a minute. The demo pauses (the match animation, tab switches) add 20 to 30 seconds, so expect 4:48 to 4:58. If you skip the optional line in B1, take off about 7 seconds. The limit is 5:00.
+About 573 spoken words, which is roughly 4:24 at 130 words a minute. The demo pauses (the match animation, tab switches) add 20 to 30 seconds, so expect 4:44 to 4:54. If you skip the optional line in B1, take off about 7 seconds. The limit is 5:00.
 Read each part aloud once with a timer before you record. If a part runs long, cut the sentences marked (optional).
 Replace `[YOUR NAME]` once. Everything else is ready to read.
 
@@ -15,7 +15,7 @@ Replace `[YOUR NAME]` once. Everything else is ready to read.
 
 > I picked India, and B2B SMEs that sell on credit: manufacturers, distributors and service firms.
 > Indian MSMEs wait about 73 days to be paid, in one platform study. Delayed payments owed to them were still about seven lakh crore rupees in March 2024.
-> And since April 2024, Section 43B(h) means a buyer only gets the tax deduction once a small supplier is actually paid.
+> And under Section 43B(h), a buyer that pays a micro or small supplier late only gets the tax deduction in the year it actually pays.
 > Volopay is already here with payables. Receivables is the natural next step.
 
 ### A2. The partner list (1:20, about 170 words)
@@ -26,7 +26,6 @@ Replace `[YOUR NAME]` once. Everything else is ready to read.
 > Each firm is scored zero to five on four things: SME fit, relevance to collections, reach, and how reachable the decision-maker is.
 > Six come out High. Shared-CFO and bookkeeping firms rank highest, like Patron Accounting, SuperCFO and PKC. The big-four-style firms are Medium or Low, because they serve larger clients and move slower.
 > My number one is CFO Bridge. It's a shared-CFO firm founded by Srinivasan Swamy that runs cash flow and working capital for SMEs. It cites about 550 client engagements. If its CFOs use Volopay AR, every client they serve becomes a customer.
-> So that's who I'm pitching now.
 
 ---
 
@@ -45,11 +44,11 @@ Face the camera for the first sentence of B1 and the whole of B3.
 ### B2. The product (1:20, about 170 words)
 **On screen:** prototype tab, then brochure tab. Reload the page before each take, so it starts at INV-1042. Click **Create invoice**, leave the amount at ₹1,00,000, and click **Send invoice**. On the phone, keep "Bank transfer" selected and the prefilled ₹1,16,000, then click **Pay ₹1,16,000 by bank transfer**. The rail at the top ticks off each step. Do not rush the match screen: let the animation finish, then switch to the brochure. You don't need to wait for it to return to the invoice list.
 
-> This is a clickable prototype, with sample data.
+> This is a clickable concept with sample data. Anything beyond invoicing, payment and matching is my proposal.
 > Step one: send an invoice. I pick a customer and type the amount, and GST is added for me. I send it, and the customer gets a pay link on WhatsApp and email.
 > Step two: the customer pays from the link. They deduct two percent TDS and type what they pay, in full or in part. Here, ₹1,16,000 against ₹1,18,000.
 > Step three is the part I care about. A bank credit arrives with no invoice number. There are three open invoices. Watch which one it picks.
-> It matches to INV-1042, using the virtual account, the amount after TDS and the payer name. The invoice closes, a receipt goes out, and the entry is ready for Tally or Zoho Books. Then it returns to the invoice list by itself.
+> It matches to INV-1042, using the virtual account, the amount after TDS and the payer name. The invoice closes, a receipt goes out, and the entry is ready for Tally or Zoho Books.
 > **Switch to the brochure.** I've put this in a two-page brochure for you, with the pilot plan and the terms I'm proposing.
 
 ### B3. What's in it for you, and the ask (1:00, about 130 words)
@@ -57,7 +56,7 @@ Face the camera for the first sentence of B1 and the whole of B3.
 
 > Here's what's in it for CFO Bridge.
 > Your CFOs get fewer chasing calls and a shorter month end for every client.
-> For you, I'm proposing a referral fee for each client that goes live, plus a share of Volopay's AR revenue from that client for as long as they stay. Those numbers are for us to agree. They're a starting point, not a final offer.
+> For you, I'm proposing a referral fee for each client that goes live, plus a share of Volopay's AR revenue from that client for its first twelve months. Those numbers are a starting point for us to agree.
 > The ask is small. Thirty minutes to walk you through the prototype. Then, if it makes sense, ten of your clients for a sixty-day pilot. We measure days to collect and hours saved, and decide together.
 > Thanks for watching, Srinivasan. I'd love to talk.
 
@@ -67,17 +66,17 @@ Face the camera for the first sentence of B1 and the whole of B3.
 
 | Segment | Target | Words |
 |---|---|---|
-| A1 Market and customers | 0:40 | 77 |
-| A2 The list | 1:20 | 164 |
+| A1 Market and customers | 0:40 | 82 |
+| A2 The list | 1:20 | 158 |
 | B1 Opening and problem | 0:40 | 76 |
 | B2 Product | 1:20 | 154 |
-| B3 Benefits and ask | 1:00 | 109 |
-| **Total** | **≤ 5:00** | **580** |
+| B3 Benefits and ask | 1:00 | 103 |
+| **Total** | **≤ 5:00** | **573** |
 
 ## Before you press record
 
 - Open each LinkedIn link in the sheet for CFO Bridge and re-check Srinivasan's title. People change roles.
-- The brochure and plan say "the founder's LinkedIn posts say CFO Bridge combined with Contetra in November 2026". Confirm the combined firm's name before you say it on camera. If you are not sure, skip the optional line in B1.
+- CFO Bridge and Contetra: CFO Bridge's own website and the founder's LinkedIn post confirm they combined in November 2026, and the website still uses the CFO Bridge name. There is no independent press coverage, so keep the B1 line as congratulations, not as news you broke.
 - Put your name and email into the `CONTACT` block at the bottom of `docs/brochure.src.html`, then run the docs build (see README).
 - Do not mention any number that is not in the plan, brochure or sheet. Every figure here has a source on those pages.
 - The terms are illustrative. Say so, as the script does.

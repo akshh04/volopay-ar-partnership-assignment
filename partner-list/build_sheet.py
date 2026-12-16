@@ -52,11 +52,11 @@ top = D.FIRMS[0]
 lines = [
  ("Number one target", f"{top['firm']}  ({top['name']}, {top['role']})"),
  ("LinkedIn", top["url"]),
- ("Why them", "They run the finances of SMEs and startups as a shared CFO: about 550 client engagements since 2012 across India, the UAE and the USA (self-reported), so late payments and cash flow are their clients' daily problem and part of their own deliverable. One founder-led firm can put an AR tool in front of hundreds of B2B clients through its CFOs, and the Contetra combination (reported Nov 2026) adds hands-on bookkeeping and finance operations to the same team. The timing also helps: they are rebuilding one service catalogue now."),
+ ("Why them", "They run the finances of SMEs and startups as a shared CFO: about 550 client engagements since 2012 across India, the UAE and the USA (self-reported), so late payments and cash flow are their clients' daily problem and part of their own deliverable. One founder-led firm can put an AR tool in front of hundreds of B2B clients through its CFOs, and the Contetra combination (Nov 2026, confirmed on CFO Bridge's website) adds finance-transformation and technical-accounting staff to the same team. The timing also helps: they are rebuilding one service catalogue now."),
  ("Why not Patron Accounting (#2)", "Best pure bookkeeping fit and also founder-led, but a smaller and more Zoho-centred footprint. First backup."),
  ("Why not SuperCFO / PKC / BSMART / Zolvit", "All score High. SuperCFO is a close second on the CFO model, with a smaller network. PKC has the strongest MSME and manufacturing fit but a LinkedIn profile to confirm. BSMART is smaller and UK-leaning. Zolvit has the biggest reach but may build invoicing itself."),
  ("Why not the large firms", "BDO, RSM, Forvis Mazars and Grant Thornton have reach, but they are slow to onboard and their clients are mostly larger than the SMEs AR is built for."),
- ("Open check", "The combined CFO Bridge and Contetra brand name was not found in public sources. Confirm the name and Srinivasan V Swamy's title before sending anything."),
+ ("Open check", "CFO Bridge's website and the founder's LinkedIn post confirm the Contetra combination (Nov 2026) and the site still uses the CFO Bridge name. No independent press coverage. Re-check Srinivasan V Swamy's title before sending anything."),
  ("What would change this", "If Volopay wants pure volume over depth, pick Zolvit. If it wants the cleanest bookkeeping hand-off, pick Patron."),
 ]
 for k, v in lines: t.append([k, v])
@@ -94,7 +94,7 @@ for row in x.iter_rows(min_row=2):
 n = wb.create_sheet("Notes")
 for r in [
  ["Method", "Contacts were found through public web search only. For each, I looked for the person and role on a firm page or press item, then for a LinkedIn profile URL that appeared in a LinkedIn search result. No one was contacted and no LinkedIn account was used."],
- ["Re-verified", "All 25 LinkedIn URLs were checked again on 16 Dec 2026: each exact URL appeared in a LinkedIn search result under the contact's name and firm. Four titles were corrected that day (Treelife, BDO India, Pipara & Co, AKM Global note)."],
+ ["Re-verified", "All 25 LinkedIn URLs were checked again on 16 Dec 2026: each exact URL appeared in a LinkedIn search result under the contact's name and firm. Five titles were corrected that day (Treelife, BDO India, Pipara & Co, Patron Accounting, AKM Global note)."],
  ["Please re-check", "Titles change. Open each LinkedIn link before the video and confirm the role. Rows marked Medium confidence have a specific flag in the Confidence column."],
  ["Client counts", "Figures such as '500+ clients' and '10,000+ businesses' come from the firms' own sites or interviews and are not independently audited."],
 ]: n.append(r)

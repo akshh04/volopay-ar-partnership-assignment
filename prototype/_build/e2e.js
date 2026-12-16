@@ -17,6 +17,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
   await p.screenshot({ path: SH + 'p_list.png' });
   ok(await rail() === '1* 2L 3L', 'fresh rail: ' + await rail());
   ok(await p.locator('#restart').count() === 0, 'no Restart demo button');
+  { const ab = await txt('.about'); ok(ab.includes("Volopay's brief") && ab.includes('proposed, not a confirmed Volopay feature') && ab.includes('TDS handling'), 'footer separates the brief from proposed features'); }
   await p.click('#r2', { force: true }); await p.waitForTimeout(150);
   ok(await view() === 'invoices' && (await txt('#toast')).includes('Send an invoice first'), 'locked step 2 stays put and explains');
   await p.click('#r3', { force: true }); await p.waitForTimeout(150);

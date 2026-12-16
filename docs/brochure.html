@@ -84,7 +84,8 @@ h1{font-size:31pt;line-height:1.02;margin-top:10mm;max-width:165mm}
 .steps3 li::before{content:counter(st);display:inline-grid;place-items:center;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--indigo);color:#fff;font:700 8pt/1 var(--display);margin-bottom:1.6mm}
 .steps3 h3{font-size:12.5pt;margin-bottom:1mm}
 .steps3 p{font-size:9pt;color:var(--slate)}
-ol.steps3{margin:11mm 0 0;padding:0}
+ol.steps3{margin:3mm 0 0;padding:0}
+.scope{margin-top:9mm;font-size:8.6pt;color:var(--slate)}
 
 .why{margin-top:12mm;border-top:1px solid var(--rule-strong);padding-top:6mm;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:0 6mm;align-items:start}
 .why h2{font-size:13pt;line-height:1.15}
@@ -178,6 +179,7 @@ ol.steps3{margin:11mm 0 0;padding:0}
     <figcaption><b>One payment, three open invoices.</b> The customer deducted 2% TDS, so ₹1,16,000 arrived against a ₹1,18,000 invoice. Volopay AR matches it to INV-1042 and accounts for the TDS. Sample data from the prototype.</figcaption>
   </figure>
 
+  <p class="scope">Volopay's brief covers these three steps. The details under each are proposed for this concept, not confirmed features.</p>
   <ol class="steps3">
     <li><h3>Send</h3><p>Create a GST invoice in a few clicks. The customer gets a pay link by email and WhatsApp, with UPI and bank transfer options.</p></li>
     <li><h3>Get paid</h3><p>Each invoice has its own virtual account, so the money arrives tagged to the invoice. Reminders go out before and after the due date.</p></li>
@@ -188,11 +190,11 @@ ol.steps3{margin:11mm 0 0;padding:0}
     <h2>Why your clients feel this</h2>
     <div><div class="n">73 <small>days</small></div><p class="t">Average invoice payment cycle for Indian MSMEs in one platform study.¹</p></div>
     <div><div class="n">₹7.34 <small>lakh crore</small></div><p class="t">Delayed payments owed to MSMEs in March 2024, per the GAME report.²</p></div>
-    <div><div class="n">45 <small>days</small></div><p class="t">Since April 2024, a buyer's tax deduction on dues to small suppliers waits until paid past this limit.³</p></div>
+    <div><div class="n">45 <small>days</small></div><p class="t">Longest a buyer may take to pay a registered micro or small supplier, even with a written agreement (15 without one). Pay later, and Section 43B(h) moves the buyer's tax deduction to the year it pays.³</p></div>
   </div>
 
   <div class="foot src">
-    ¹ Recordent report, <a href="https://mediabrief.com/recordent-report-highlights-working-capital-stress-for-indian-smes-as-average-overdue-receivables-cross-%E2%82%B93-83-crore/">MediaBrief</a>. ² GAME Delayed Payments Report, <a href="https://www.freepressjournal.in/business/quantum-of-delayed-payments-to-msmes-steadily-declines-to-734-lakh-crore-roars-positive-impact-of-policy-measures">Free Press Journal</a>. ³ Section 43B(h), 15 days by default and 45 with a written agreement: <a href="https://tallysolutions.com/accounting/section-43b-h-msme-payment-rules-compliance/">Tally Solutions</a>.
+    ¹ Recordent report, <a href="https://mediabrief.com/recordent-report-highlights-working-capital-stress-for-indian-smes-as-average-overdue-receivables-cross-%E2%82%B93-83-crore/">MediaBrief</a>. ² GAME Delayed Payments Report, <a href="https://www.freepressjournal.in/business/quantum-of-delayed-payments-to-msmes-steadily-declines-to-734-lakh-crore-roars-positive-impact-of-policy-measures">Free Press Journal</a>. ³ Section 43B(h), Income-tax Act (Finance Act 2023), applies from FY 2023-24; time limits from section 15 of the MSMED Act. Medium enterprises are not covered, and most commentary reads traders as outside it: <a href="https://cleartax.in/s/section-43bh-of-income-tax-act">ClearTax</a>, <a href="https://taxmann.com/post/blog/faqs-understanding-section-43b-h-of-the-income-tax-act">Taxmann</a>.
   </div>
 </div>
 
@@ -212,8 +214,8 @@ ol.steps3{margin:11mm 0 0;padding:0}
     <ul class="rows">
       <li><b>One view of who owes what</b><span>Open, overdue and paid invoices for each client in one list, instead of three spreadsheets and a WhatsApp thread.</span></li>
       <li><b>Month-end gets shorter</b><span>Payments arrive already matched, so the bank reconciliation for receivables starts mostly done.</span></li>
-      <li><b>Fewer chasing calls</b><span>Reminders go out on schedule and stop on their own once the invoice is paid.</span></li>
-      <li><b>Clean books</b><span>Volopay already connects to Tally and Zoho Books for payables. The prototype shows the same sync for receipts.</span></li>
+      <li><b>Fewer chasing calls</b><span>Reminders go out on schedule and stop on their own once the invoice is paid (proposed).</span></li>
+      <li><b>Clean books</b><span>Volopay already connects to Tally and Zoho Books for payables. The same sync for receipts is proposed; the prototype shows how it would work.</span></li>
     </ul>
   </div>
 
@@ -231,7 +233,7 @@ ol.steps3{margin:11mm 0 0;padding:0}
       <h3>Proposed terms (illustrative)</h3>
       <ul>
         <li>A one-time referral fee for each client that goes live.</li>
-        <li>A share of Volopay AR revenue from that client, for as long as they stay.</li>
+        <li>A share of Volopay AR revenue from that client for the first 12 months after they go live.</li>
         <li>A named Volopay contact for your team.</li>
       </ul>
       <p>These are illustrative and for discussion. The amounts are to be agreed and are not approved Volopay terms.</p>
@@ -255,7 +257,7 @@ ol.steps3{margin:11mm 0 0;padding:0}
   </div>
 
   <div class="foot src">
-    Prepared as part of Volopay's Founder's Office assignment. Figures and terms are illustrative; this is not an offer. The prototype uses sample data. Volopay AR features shown are the intended product.
+    Prepared as part of Volopay's Founder's Office assignment. Figures and terms are illustrative; this is not an offer. The prototype uses sample data. Confirmed in Volopay's brief: sending invoices, getting paid faster, automatic matching. Everything else described is proposed.
   </div>
 </div>
 
