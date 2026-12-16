@@ -50,8 +50,6 @@ h1[tabindex],h2[tabindex]{outline:none}
 .by b{color:var(--ink);font-weight:600}
 .top-right{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .notice{font-size:14px;color:var(--graphite);margin:0}
-.restart{cursor:pointer;background:none;border:0;padding:4px 0;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
-.restart:hover{text-decoration-color:var(--ink)}
 
 /* step rail */
 .rail{max-width:1180px;margin:0 auto;padding:26px 24px 0}
@@ -89,6 +87,10 @@ main{max-width:1180px;margin:0 auto;padding:22px 24px 72px}
 .st-over{color:var(--red)}
 .st-paid{color:var(--green)}
 .st-work{color:var(--ink)}
+.st-part{color:var(--ink)}
+.stcell{display:inline-flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.rowact{cursor:pointer;background:none;border:0;padding:2px 0;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px;white-space:nowrap}
+.rowact:hover{text-decoration-color:var(--ink)}
 .st-work::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 2px #D9B800;animation:blink 1s ease-in-out infinite alternate}
 @keyframes blink{to{opacity:.35}}
 
@@ -118,7 +120,7 @@ tr.fresh.fade td{background:transparent}
 .form fieldset{border:0;margin:0;padding:0;min-width:0}
 .fld{display:grid;gap:6px;margin-top:16px}
 .fld label,.fld .lab{font-weight:600;font-size:14.5px}
-.fld input[type=number],.fld select{border:1.5px solid var(--rule-strong);background:var(--sheet);border-radius:4px;padding:9px 12px;width:100%;min-height:44px;font-size:16px}
+.fld input[type=number],.fld input[type=text],.fld select{border:1.5px solid var(--rule-strong);background:var(--sheet);border-radius:4px;padding:9px 12px;width:100%;min-height:44px;font-size:16px}
 .fld input:focus,.fld select:focus{border-color:var(--ink)}
 .form fieldset:disabled input,.form fieldset:disabled select{background:var(--wash);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -191,11 +193,24 @@ tr.fresh.fade td{background:transparent}
 .phone .tds input{accent-color:var(--ink);width:18px;height:18px;margin:2px 0 0}
 .phone .tds small{grid-column:2;color:var(--graphite);font-size:13.5px}
 .phone .btn{width:100%;padding:14px 18px;font-size:17px}
+.phone .due-lab{font-size:14px;color:var(--graphite);margin-top:10px}
+.phone .amt.small{font-size:34px}
+.payfld{margin:0 0 14px}
+.payfld input{border:1.5px solid var(--rule-strong);border-radius:4px;padding:9px 12px;width:100%;min-height:48px;font-size:20px;font-weight:600;font-stretch:110%}
+.payfld input:focus{border-color:var(--ink)}
+.payfld input:disabled{background:var(--wash);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+.payfld small{color:var(--graphite);font-size:13.5px}
+.payfld .hint{margin:2px 0 0}
 .phone .fine{font-size:13px;color:var(--graphite);margin:10px 0 0;text-align:center}
 
 /* match */
 .match-top{padding:28px 30px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
 .match-top p{margin:8px 0 0;font-size:17px;max-width:62ch}
+.auto{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;color:var(--graphite)}
+.auto .bar{flex:1 0 100%;max-width:360px;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.auto .bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;animation:drain var(--secs,6s) linear both}
+.auto.stopped .bar{display:none}
+@keyframes drain{to{transform:scaleX(0)}}
 .ledger{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);padding:24px 30px 10px}
 .col h3{font-size:17px}
 .col .sub{font-size:14px;color:var(--graphite);margin:0 0 12px}
@@ -206,7 +221,7 @@ tr.fresh.fade td{background:transparent}
 .line .nar b{font-weight:700;font-stretch:110%;margin-right:6px}
 #colIn .nar{font-family:var(--mono);font-size:12.5px;letter-spacing:-.01em;color:var(--ink)}
 .line b.amt{font-size:18px;line-height:1.2;font-weight:700;font-stretch:112%;text-align:right}
-.line .st-row{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14.5px;margin-top:4px;min-height:22px}
+.line .st-row{grid-column:1/-1;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14.5px;margin-top:4px;min-height:22px}
 .line .who{font-weight:600}
 .line.past .nar,.line.past .amt,.line.past .who{color:var(--graphite)}
 .line.past .who{font-weight:500}
@@ -220,9 +235,9 @@ tr.fresh.fade td{background:transparent}
 .line.settled .tick{animation:tick .4s ease-out both}
 @keyframes arrive{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes tick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.stamp{position:absolute;right:150px;bottom:7px;transform:rotate(-7deg);border:2.5px solid var(--red);color:var(--red);font-weight:800;font-stretch:125%;font-size:17px;line-height:1;letter-spacing:.14em;padding:6px 8px 4px 11px;border-radius:3px;opacity:0;pointer-events:none;mix-blend-mode:multiply}
-.stamp small{display:block;font-size:10px;letter-spacing:.08em;font-weight:600;margin-top:2px;text-align:center}
-.line.settled .stamp{opacity:.85;animation:thunk .34s cubic-bezier(.3,1.4,.5,1) both}
+.stamp{display:none;margin-left:auto;transform:rotate(-7deg);border:2.5px solid var(--red);color:var(--red);font-weight:800;font-stretch:125%;font-size:17px;line-height:1;letter-spacing:.14em;padding:5px 8px 3px 11px;border-radius:3px;pointer-events:none;mix-blend-mode:multiply;white-space:nowrap}
+.stamp small{display:block;font-size:9.5px;letter-spacing:.08em;font-weight:600;margin-top:2px;text-align:center}
+.line.settled .stamp{display:inline-block;opacity:.85;animation:thunk .34s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes thunk{from{opacity:0;transform:rotate(-7deg) scale(1.9)}to{opacity:.85;transform:rotate(-7deg) scale(1)}}
 .wire{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .wire path{fill:none;stroke:var(--red);stroke-width:2.25;stroke-linecap:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
@@ -262,7 +277,6 @@ tr.fresh.fade td{background:transparent}
   .rail .n .tk{width:22px;height:22px}
   .rail .t{font-size:14.5px}
   th:nth-child(3),td:nth-child(3){display:none}
-  .stamp{right:120px}
 }
 @media (max-width:560px){
   main,.rail,.top-in{padding-left:14px;padding-right:14px}
@@ -273,7 +287,6 @@ tr.fresh.fade td{background:transparent}
   th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}
   .inv-head,.form,.preview,.sent-side,.cust-side,.match-top,.why>div{padding-left:16px;padding-right:16px}
   .paper{padding:22px 18px}
-  .stamp{right:auto;left:38%;bottom:6px}
   td{font-size:15px}
   .st{font-size:14px}
 }
@@ -289,7 +302,6 @@ tr.fresh.fade td{background:transparent}
     <div class="brand"><span class="wm">volopay</span><span class="prod">Accounts Receivable</span><span class="by" id="by" hidden></span></div>
     <div class="top-right">
       <p class="notice">Concept prototype with sample data. Not the live product.</p>
-      <button type="button" class="restart" id="restart">Restart demo</button>
     </div>
   </div>
 </header>
@@ -325,17 +337,13 @@ tr.fresh.fade td{background:transparent}
     <div class="split">
       <form class="form" id="invForm" autocomplete="off">
         <h2 id="h-new" tabindex="-1">New invoice INV-1042</h2>
-        <p class="muted" style="margin:0" id="newLead">Fields are prefilled. Change a number and the invoice updates.</p>
-        <p class="sent-note" id="sentNote" hidden></p>
+        <p class="muted" style="margin:0" id="newLead">Fields are prefilled. Type your own amount and the invoice updates.</p>
         <fieldset id="fs">
         <div class="fld"><label for="cust">Customer</label>
           <select id="cust"><option>Meridian Auto Components Pvt Ltd</option><option>Harbor Lane Packaging</option><option>Greenfield Textiles LLP</option></select></div>
+        <div class="fld"><label for="desc">What it's for</label><input id="desc" type="text" maxlength="80"></div>
         <div class="row2">
-          <div class="fld"><label for="qty">CNC machining, pieces</label><input id="qty" type="number" min="0" step="1" value="500"></div>
-          <div class="fld"><label for="rate">Rate per piece (₹)</label><input id="rate" type="number" min="0" step="1" value="140"></div>
-        </div>
-        <div class="row2">
-          <div class="fld"><label for="surf">Surface treatment, lot (₹)</label><input id="surf" type="number" min="0" step="100" value="30000"></div>
+          <div class="fld"><label for="amt">Amount before GST (₹)</label><input id="amt" type="number" min="1" step="1" inputmode="numeric"></div>
           <div class="fld"><label for="net">Payment terms</label>
             <select id="net"><option value="15">Net 15</option><option value="30" selected>Net 30</option><option value="45">Net 45</option></select></div>
         </div>
@@ -349,7 +357,6 @@ tr.fresh.fade td{background:transparent}
         </fieldset>
         <div class="actions">
           <button type="submit" class="btn primary" id="sendBtn" aria-describedby="sendHint">Send invoice</button>
-          <button type="button" class="btn primary" id="viewPay" hidden>See what the customer gets</button>
           <button type="button" class="btn quiet" id="cancelNew">Back to invoices</button>
         </div>
         <p class="hint" id="sendHint" role="status"></p>
@@ -367,17 +374,18 @@ tr.fresh.fade td{background:transparent}
         <h2 id="h-pay" tabindex="-1">Your customer gets one link</h2>
         <p class="muted" style="margin:0">It arrives by WhatsApp and email, so they don't need an account.</p>
         <div class="bubble"><b>WhatsApp from Kestrel Precision Works</b>
-          Hi <span data-x="first"></span> team, invoice INV-1042 for <span data-x="total"></span> is ready. Due <span data-x="due"></span>.
-          <span class="lnk">pay.volopay.example/inv-1042</span></div>
-        <div class="mail"><span class="muted">Email subject</span><br>Invoice INV-1042 from Kestrel Precision Works, due <span data-x="due"></span></div>
+          Hi <span data-x="first"></span> team, invoice <span data-x="no"></span> for <span data-x="total"></span> is ready. Due <span data-x="due"></span>.
+          <span class="lnk" data-x="link"></span></div>
+        <div class="mail"><span class="muted">Email subject</span><br>Invoice <span data-x="no"></span> from Kestrel Precision Works, due <span data-x="due"></span></div>
         <ul class="timeline" id="timeline"></ul>
       </div>
       <div class="cust-side">
         <p class="cust-cap">What <span data-x="first"></span> sees on their phone</p>
         <div class="phone">
           <div class="from">Kestrel Precision Works Pvt Ltd</div>
-          <div class="amt" id="payAmt"></div>
-          <div class="due">Invoice INV-1042, due <span data-x="due"></span></div>
+          <div class="due-lab" id="payDueLab">Amount due</div>
+          <div class="amt" id="payDue"></div>
+          <div class="due">Invoice <span data-x="no"></span>, due <span data-x="due"></span></div>
           <hr>
           <fieldset class="method" id="method"><legend class="sr">How to pay</legend>
             <label><input type="radio" name="method" value="bank"><span>Bank transfer</span></label>
@@ -386,6 +394,9 @@ tr.fresh.fade td{background:transparent}
           <div class="qr" id="qrBox"></div>
           <dl class="va" id="vaList"></dl>
           <label class="tds"><input type="checkbox" id="tdsOn" checked><span>We deduct TDS at 2%</span><small id="tdsNote"></small></label>
+          <div class="fld payfld"><label for="payIn">Amount you pay now (₹)</label>
+            <input id="payIn" type="number" min="1" step="1" inputmode="numeric" aria-describedby="payMax payHint">
+            <small id="payMax"></small><p class="hint" id="payHint" role="status"></p></div>
           <button type="button" class="btn primary" id="payBtn"></button>
           <p class="fine" id="payFine">Demo only. No real payment is made and nothing is stored.</p>
         </div>
@@ -399,6 +410,7 @@ tr.fresh.fade td{background:transparent}
       <div>
         <h1 id="h-match" tabindex="-1">A payment just landed</h1>
         <p id="matchLead"></p>
+        <p class="auto" id="autoBox" hidden><span id="autoText"></span><button type="button" class="rowact" id="stay">Stay on this screen</button><span class="bar" aria-hidden="true"><i></i></span></p>
       </div>
       <button type="button" class="btn" id="replay">Replay</button>
     </div>
@@ -406,26 +418,13 @@ tr.fresh.fade td{background:transparent}
       <div class="col" id="colIn">
         <h3>Bank statement</h3>
         <p class="sub">Kestrel's current account, newest first</p>
-        <div class="line is-new hold" id="credit">
-          <div class="nar" id="narr"></div><b class="amt" id="crAmt"></b>
-          <div class="st-row"><span class="who"></span><span id="crSt"></span></div>
-        </div>
-        <div class="line past"><div class="nar">UPI/530712/GREENFIELD TEXTILES/INV-1039</div><b class="amt">₹45,000</b>
-          <div class="st-row"><span class="who">Matched to INV-1039 on 14 Dec</span><span class="tick" data-tick></span></div></div>
-        <div class="line past"><div class="nar">NEFT/N3451904/HARBOR LANE PKG/KPW8800001038</div><b class="amt">₹82,600</b>
-          <div class="st-row"><span class="who">Matched to INV-1038 on 12 Dec</span><span class="tick" data-tick></span></div></div>
+        <div id="stmt"></div>
       </div>
       <div class="gap" aria-hidden="true"></div>
       <div class="col" id="colOpen">
         <h3>Open invoices</h3>
         <p class="sub">Waiting for payment</p>
-        <div class="line"><div class="nar"><b>INV-1040</b>Harbor Lane Packaging</div><b class="amt">₹58,000</b>
-          <div class="st-row"><span class="st st-over">6 days overdue</span></div></div>
-        <div class="line"><div class="nar"><b>INV-1041</b>Greenfield Textiles</div><b class="amt">₹36,400</b>
-          <div class="st-row"><span class="st st-sent">Sent, due 8 Jan</span></div></div>
-        <div class="line" id="mInv42"><div class="nar"></div><b class="amt" id="m42Amt"></b>
-          <div class="st-row"><span id="m42St"></span><span class="tick" data-tick></span></div>
-          <div class="stamp" aria-hidden="true">PAID<small>16 DEC 2026</small></div></div>
+        <div id="openList"></div>
       </div>
       <svg class="wire" id="wire" aria-hidden="true"><path id="wirePath" d=""/><circle id="wireA" r="4"/><circle id="wireB" r="4"/></svg>
     </div>
@@ -452,6 +451,7 @@ const PARTNER = { name: "CFO Bridge" };
 const inr = n => "₹" + new Intl.NumberFormat("en-IN").format(Math.round(n));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* An auditor's tick, drawn in red pencil. */
 const TICK = `<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 13.4c2.2 1.2 3.8 2.9 5 5.4 2.6-6.6 6.9-11.6 12.1-15.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -463,55 +463,90 @@ const CUSTOMERS = {
 };
 /* The seller. A customer in the same state pays CGST + SGST; any other state pays IGST. */
 const SELLER = { name: "Kestrel Precision Works Pvt Ltd", city: "Pune", state: "Maharashtra" };
-const DEFAULTS = { cust: "Meridian Auto Components Pvt Ltd", qty: 500, rate: 140, surf: 30000, net: 30,
-                   upi: true, va: true, rem: true, tds: true, method: "bank" };
-/* stage: draft -> sent -> paid. matched: the match screen has played through at least once. */
-let S;
-const resetState = () => { S = { ...DEFAULTS, stage: "draft", matched: false, view: "invoices" }; };
-resetState();
-const C = () => CUSTOMERS[S.cust];
 
 const ISSUE = new Date(2026, 11, 16);
-const dateStr = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-const dueDate = () => { const d = new Date(ISSUE); d.setDate(d.getDate() + S.net); return d; };
-const calc = () => {
-  const base = S.qty * S.rate + S.surf, gst = base * 0.18, total = base + gst, tds = base * 0.02;
-  return { base, gst, total, tds, paid: S.tds ? total - tds : total };
-};
-const VA = { no: "KPW 8800 001042", ifsc: "SAMP0000001" };
-/* The way the customer pays, limited to the methods the invoice offers. */
-const method = () => (S.method === "upi" && S.upi) || !S.va ? "upi" : "bank";
+const TODAY = "16 Dec";
+const dateStr = d => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const shortDate = d => dateStr(d).replace(/ \d{4}$/, "");
+const dueOf = inv => { const d = new Date(ISSUE); d.setDate(d.getDate() + inv.net); return d; };
+const vaNo = no => `KPW 8800 00${no}`;
+const GST_RATE = 0.18, TDS_RATE = 0.02;
+/* With TDS, the customer keeps back 2% of the taxable part of whatever they settle.
+   So the cash they send is this share of the amount it settles (₹1,16,000 settles ₹1,18,000). */
+const NET = (1 + GST_RATE - TDS_RATE) / (1 + GST_RATE);
+function taxOf(base, cust) {
+  if (CUSTOMERS[cust].state === SELLER.state) {
+    const half = Math.round(base * GST_RATE / 2);
+    return { local: true, cgst: half, sgst: half, gst: 2 * half };
+  }
+  const g = Math.round(base * GST_RATE);
+  return { local: false, igst: g, gst: g };
+}
+
+/* Invoices and bank credits already in the books when the demo opens. */
+const SEED = [
+  { no: 1041, cust: "Greenfield Textiles LLP", due: "8 Jan", st: "sent", total: 36400 },
+  { no: 1040, cust: "Harbor Lane Packaging", due: "10 Dec", st: "over", total: 58000, label: "6 days overdue" },
+  { no: 1039, cust: "Greenfield Textiles LLP", due: "14 Dec", st: "paid", total: 45000 },
+  { no: 1038, cust: "Harbor Lane Packaging", due: "12 Dec", st: "paid", total: 82600 },
+];
+const SEED_CREDITS = [
+  { narr: "UPI/530712/GREENFIELD TEXTILES/INV-1039", amt: 45000, note: "Matched to INV-1039 on 14 Dec" },
+  { narr: "NEFT/N3451904/HARBOR LANE PKG/KPW8800001038", amt: 82600, note: "Matched to INV-1038 on 12 Dec" },
+];
+const DRAFT = { cust: "Meridian Auto Components Pvt Ltd", desc: "CNC machining, 500 pcs, with surface treatment", base: 100000, net: 30, upi: true, va: true, rem: true };
+
+/* invoices: the ones made in this session. cycle: the invoice going through send -> pay -> match right now. */
+let invoices, credits, draft, nextNo, cycle, note, freshNo, view = "invoices";
+const newCycle = () => ({ inv: null, stage: "draft", matched: false, method: null, tds: true, pay: null, before: null });
+function boot() {
+  invoices = []; credits = SEED_CREDITS.map(c => ({ ...c })); nextNo = 1042;
+  draft = { ...DRAFT }; cycle = newCycle(); note = ""; freshNo = null;
+}
+boot();
+const cur = () => invoices.find(i => i.no === cycle.inv);
+const balance = inv => inv.total - inv.settled;
+const stOf = inv => inv.settled >= inv.total ? "paid" : inv.settled > 0 ? "part" : "sent";
+const methodOf = inv => (cycle.method === "upi" && inv.upi) || !inv.va ? "upi" : "bank";
+const labelOf = (st, bal, due) => st === "part" ? `Part paid, ${inr(bal)} due` : st === "sent" && due ? `Sent, due ${due}` : null;
+
+/* What a payment of `cash` does to an invoice. */
+function quote(inv, cash, tds) {
+  const B = balance(inv);
+  const max = tds ? Math.round(B * NET) : B;
+  const c = Math.round(cash);
+  if (!(c > 0)) return { ok: false, max, msg: "Enter the amount you're paying." };
+  if (c > max) return { ok: false, max, msg: `That's more than the ${inr(max)} due${tds ? " after TDS" : ""}.` };
+  const settled = c === max ? B : Math.min(B, tds ? Math.round(c / NET) : c);
+  return { ok: true, max, cash: c, settled, tds: settled - c, full: settled >= B, left: B - settled };
+}
 
 /* ---------- invoices list ---------- */
-const OTHERS = [
-  { no: "INV-1041", cust: "Greenfield Textiles LLP", due: "8 Jan", st: "sent", amt: 36400 },
-  { no: "INV-1040", cust: "Harbor Lane Packaging", due: "10 Dec", st: "over", amt: 58000, label: "6 days overdue" },
-  { no: "INV-1039", cust: "Greenfield Textiles LLP", due: "14 Dec", st: "paid", amt: 45000 },
-  { no: "INV-1038", cust: "Harbor Lane Packaging", due: "12 Dec", st: "paid", amt: 82600 },
-];
-const STATUS = { paid: "Paid and matched", sent: "Sent", over: "Overdue" };
+const STATUS = { paid: "Paid and matched", sent: "Sent", over: "Overdue", part: "Part paid" };
 const status = (st, label) => `<span class="st st-${st}">${st === "paid" ? TICK : ""}${label || STATUS[st]}</span>`;
-let fresh = false;
-
+function rowsData() {
+  const mine = invoices.slice().sort((a, b) => b.no - a.no)
+    .map(i => ({ no: i.no, cust: i.cust, due: shortDate(dueOf(i)), st: stOf(i), total: i.total, bal: balance(i), mine: true }));
+  return [...mine, ...SEED.map(r => ({ ...r, bal: r.st === "paid" ? 0 : r.total }))];
+}
 function renderList() {
-  const c = calc();
-  const rows = [...OTHERS];
-  if (S.stage !== "draft") rows.unshift({ no: "INV-1042", cust: S.cust, due: dateStr(dueDate()).replace(/ \d{4}$/, ""), st: S.stage === "paid" ? "paid" : "sent", amt: c.total, me: true });
+  const rows = rowsData();
   $("#rows").innerHTML = rows.map(r => {
-    return `<tr class="${r.me && fresh ? "fresh" : ""}"><td class="no">${r.no}</td><td>${r.cust}</td><td>${r.due}</td>
-      <td>${status(r.st, r.label)}</td><td class="num">${inr(r.amt)}</td></tr>`;
+    const act = r.mine && r.st !== "paid"
+      ? `<button type="button" class="rowact" data-open="${r.no}">Open pay link<span class="sr"> for INV-${r.no}</span></button>` : "";
+    return `<tr class="${r.no === freshNo ? "fresh" : ""}"><td class="no">INV-${r.no}</td><td>${r.cust}</td><td>${r.due}</td>
+      <td><span class="stcell">${status(r.st, r.label || labelOf(r.st, r.bal))}${act}</span></td><td class="num">${inr(r.total)}</td></tr>`;
   }).join("");
-  if (fresh) { const t = $("#rows .fresh"); setTimeout(() => t && t.classList.add("fade"), 80); fresh = false; }
-  const open = rows.filter(r => r.st === "sent" || r.st === "over");
-  const over = rows.filter(r => r.st === "over").reduce((a, r) => a + r.amt, 0);
-  const sum = open.reduce((a, r) => a + r.amt, 0);
+  if (freshNo) { const t = $("#rows .fresh"); setTimeout(() => t && t.classList.add("fade"), 80); freshNo = null; }
+  const open = rows.filter(r => r.st !== "paid");
+  const over = open.filter(r => r.st === "over").reduce((a, r) => a + r.bal, 0);
+  const sum = open.reduce((a, r) => a + r.bal, 0);
   const notDue = sum - over;
-  $("#owed").innerHTML = `<b>${inr(sum)}</b> outstanding. ${over ? `<b>${inr(over)}</b> of it is overdue.` : "Nothing is overdue."}${S.stage === "paid" ? " INV-1042 closed on its own." : ""}`;
+  $("#owed").innerHTML = `<b>${inr(sum)}</b> outstanding. ${over ? `<b>${inr(over)}</b> of it is overdue.` : "Nothing is overdue."}${note ? " " + note : ""}`;
   const w = x => Math.max(sum ? (x / sum) * 100 : 0, 0);
   $("#age").innerHTML = `<i style="width:${w(notDue)}%;background:var(--ink)"></i><i style="width:${w(over)}%;background:var(--red)"></i>`;
   $("#age").setAttribute("aria-label", `${inr(notDue)} not yet due, ${inr(over)} overdue`);
   $("#ageKey").innerHTML = `<span><s style="background:var(--ink)"></s>Not yet due <b>${inr(notDue)}</b></span><span><s style="background:var(--red)"></s>Overdue <b>${inr(over)}</b></span>`;
-  $("#newInv").textContent = S.stage === "draft" ? "Create invoice" : "View INV-1042";
 }
 
 /* ---------- new invoice ---------- */
@@ -531,156 +566,210 @@ function qrSvg(size) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="#18262F" role="img" aria-label="Sample UPI QR code, not scannable">${out}</svg>`;
 }
 function renderPaper() {
-  const c = calc(), line1 = S.qty * S.rate, local = C().state === SELLER.state;
-  const tax = local
-    ? `<tr><td class="muted">CGST 9%</td><td class="num">${inr(c.gst / 2)}</td></tr><tr><td class="muted">SGST 9%</td><td class="num">${inr(c.gst / 2)}</td></tr>`
-    : `<tr><td class="muted">IGST 18%</td><td class="num">${inr(c.gst)}</td></tr>`;
+  const d = draft, c = CUSTOMERS[d.cust], t = taxOf(d.base, d.cust), total = d.base + t.gst;
+  const tax = t.local
+    ? `<tr><td class="muted">CGST 9%</td><td class="num">${inr(t.cgst)}</td></tr><tr><td class="muted">SGST 9%</td><td class="num">${inr(t.sgst)}</td></tr>`
+    : `<tr><td class="muted">IGST 18%</td><td class="num">${inr(t.igst)}</td></tr>`;
+  const due = new Date(ISSUE); due.setDate(due.getDate() + d.net);
   $("#paper").innerHTML = `
-    <header><div><h3>Tax invoice</h3><div class="meta" style="margin-top:4px"><b>INV-1042</b>, issued ${dateStr(ISSUE)}<br>Due <b>${dateStr(dueDate())}</b></div></div>
+    <header><div><h3>Tax invoice</h3><div class="meta" style="margin-top:4px"><b>INV-${nextNo}</b>, issued ${dateStr(ISSUE)}<br>Due <b>${dateStr(due)}</b></div></div>
       <span class="copy">Original for recipient</span></header>
     <div class="parties">
       <div class="meta">From<br><b>${SELLER.name}</b><br>${SELLER.city}, ${SELLER.state}<br>GSTIN 27XXXXX0000X1Z5 (sample)</div>
-      <div class="meta">Bill to<br><b>${S.cust}</b><br>${C().city}, ${C().state}<br>Place of supply: ${C().state}</div>
+      <div class="meta">Bill to<br><b>${d.cust}</b><br>${c.city}, ${c.state}<br>Place of supply: ${c.state}</div>
     </div>
     <table><thead><tr><th scope="col">Item</th><th scope="col" class="num">Amount</th></tr></thead><tbody>
-      <tr><td>CNC machining, ${new Intl.NumberFormat("en-IN").format(S.qty)} pcs at ${inr(S.rate)}</td><td class="num">${inr(line1)}</td></tr>
-      <tr><td>Surface treatment, 1 lot</td><td class="num">${inr(S.surf)}</td></tr></tbody></table>
+      <tr><td>${esc(d.desc || "Services")}</td><td class="num">${inr(d.base)}</td></tr></tbody></table>
     <table class="tot"><tbody>
-      <tr><td class="muted">Taxable value</td><td class="num">${inr(c.base)}</td></tr>
+      <tr><td class="muted">Taxable value</td><td class="num">${inr(d.base)}</td></tr>
       ${tax}
-      <tr class="grand"><td>Amount due</td><td class="num">${inr(c.total)}</td></tr></tbody></table>
-    ${(S.upi || S.va) ? `<div class="payby"><div class="lab">Pay this invoice</div><div class="grid">
-      ${S.upi ? qrSvg(92) : ""}
-      ${S.va ? `<dl><dt>Account</dt><dd>${VA.no}</dd><dt>IFSC</dt><dd>${VA.ifsc}</dd><dt>Name</dt><dd>Kestrel Precision Works</dd></dl>` : ""}
+      <tr class="grand"><td>Amount due</td><td class="num">${inr(total)}</td></tr></tbody></table>
+    ${(d.upi || d.va) ? `<div class="payby"><div class="lab">Pay this invoice</div><div class="grid">
+      ${d.upi ? qrSvg(92) : ""}
+      ${d.va ? `<dl><dt>Account</dt><dd>${vaNo(nextNo)}</dd><dt>IFSC</dt><dd>SAMP0000001</dd><dt>Name</dt><dd>Kestrel Precision Works</dd></dl>` : ""}
       </div></div>` : `<div class="payby muted">No payment method selected. Turn one on at left.</div>`}`;
 }
 function sendProblem() {
-  if (!S.upi && !S.va) return "Turn on at least one way to pay before sending.";
-  if (calc().total <= 0) return "Add an amount before sending.";
+  if (!draft.upi && !draft.va) return "Turn on at least one way to pay before sending.";
+  if (!(draft.base > 0)) return "Enter the amount before GST.";
+  if (draft.base > 1e9) return "Enter an amount up to ₹1,00,00,00,000.";
   return "";
 }
 function syncForm() {
-  const g = id => $("#" + id);
-  g("cust").value = S.cust; g("qty").value = S.qty; g("rate").value = S.rate; g("surf").value = S.surf; g("net").value = String(S.net);
-  g("oUpi").checked = S.upi; g("oVa").checked = S.va; g("oRem").checked = S.rem;
+  const g = id => $("#" + id), d = draft;
+  g("cust").value = d.cust; g("desc").value = d.desc; g("amt").value = d.base || ""; g("net").value = String(d.net);
+  g("oUpi").checked = d.upi; g("oVa").checked = d.va; g("oRem").checked = d.rem;
 }
 function renderForm() {
-  const sent = S.stage !== "draft";
-  $("#fs").disabled = sent;
-  $("#h-new").textContent = sent ? `INV-1042 is ${S.stage === "paid" ? "paid" : "sent"}` : "New invoice INV-1042";
-  $("#newLead").hidden = sent;
-  $("#sentNote").hidden = !sent;
-  $("#sentNote").textContent = S.stage === "paid"
-    ? `Sent to ${C().short} and paid. Restart the demo to make a new one.`
-    : `Sent to ${C().short} on ${dateStr(ISSUE)}. A sent invoice can't be edited here. Restart the demo to change it.`;
-  $("#sendBtn").hidden = sent;
-  $("#viewPay").hidden = !sent;
-  const problem = sent ? "" : sendProblem();
+  $("#h-new").textContent = `New invoice INV-${nextNo}`;
+  const problem = sendProblem();
   $("#sendBtn").disabled = !!problem;
   $("#sendHint").textContent = problem;
   renderPaper();
 }
 
 /* ---------- pay screen ---------- */
+function resetPayInput() { $("#payIn").value = quote(cur(), Infinity, cycle.tds).max; }
 function renderPay() {
-  const c = calc(), m = method(), paid = S.stage === "paid";
-  $$("[data-x=total]").forEach(e => e.textContent = inr(c.total));
-  $$("[data-x=due]").forEach(e => e.textContent = dateStr(dueDate()));
-  $$("[data-x=first]").forEach(e => e.textContent = C().first);
-  $("#payAmt").textContent = inr(c.paid);
-  $("#method").hidden = !(S.upi && S.va);
+  const inv = cur(), c = CUSTOMERS[inv.cust], m = methodOf(inv), paid = cycle.stage === "paid";
+  $$("[data-x=no]").forEach(e => e.textContent = "INV-" + inv.no);
+  $$("[data-x=link]").forEach(e => e.textContent = "pay.volopay.example/inv-" + inv.no);
+  $$("[data-x=total]").forEach(e => e.textContent = inr(inv.total));
+  $$("[data-x=due]").forEach(e => e.textContent = dateStr(dueOf(inv)));
+  $$("[data-x=first]").forEach(e => e.textContent = c.first);
+  const due = paid ? cycle.before.bal : balance(inv);
+  $("#payDueLab").textContent = due < inv.total ? `Still due, of ${inr(inv.total)}` : "Amount due";
+  $("#payDue").textContent = inr(due);
+  $("#method").hidden = !(inv.upi && inv.va);
   $$("#method input").forEach(i => { i.checked = i.value === m; i.disabled = paid; });
-  $("#qrBox").innerHTML = m === "upi" ? qrSvg(132) + "<small>Scan with any UPI app. The QR carries INV-1042.</small>" : "";
+  $("#qrBox").innerHTML = m === "upi" ? qrSvg(132) + `<small>Scan with any UPI app. The QR carries INV-${inv.no}.</small>` : "";
   $("#qrBox").hidden = m !== "upi";
-  $("#vaList").innerHTML = m === "bank" ? `<dt>Transfer to</dt><dd>${VA.no}</dd><dt>IFSC</dt><dd>${VA.ifsc}</dd><dt>Name</dt><dd>Kestrel Precision Works</dd>` : "";
+  $("#vaList").innerHTML = m === "bank" ? `<dt>Transfer to</dt><dd>${vaNo(inv.no)}</dd><dt>IFSC</dt><dd>SAMP0000001</dd><dt>Name</dt><dd>Kestrel Precision Works</dd>` : "";
   $("#vaList").hidden = m !== "bank";
-  $("#tdsOn").checked = S.tds; $("#tdsOn").disabled = paid;
-  $("#tdsNote").textContent = S.tds ? `${inr(c.tds)} goes to the tax department, so you pay ${inr(c.paid)} now.` : `Pay the full ${inr(c.total)}.`;
-  $("#payBtn").textContent = paid ? "See how it matched" : (m === "upi" ? `Pay ${inr(c.paid)} with UPI` : `Pay ${inr(c.paid)} by bank transfer`);
-  $("#payFine").textContent = paid ? `Paid ${inr(c.paid)} on ${dateStr(ISSUE)}.` : "Demo only. No real payment is made and nothing is stored.";
-  const steps = [
-    ["Invoice sent", true],
-    [paid ? `Customer paid ${inr(c.paid)}` : "Customer pays from the link", paid],
-    [S.matched ? "Payment matched to INV-1042" : "Payment matches to INV-1042", S.matched],
-  ];
+  $("#tdsOn").checked = cycle.tds; $("#tdsOn").disabled = paid;
+  $("#payIn").disabled = paid;
+  const steps = [["Invoice sent", true]];
+  inv.payments.forEach((p, i) => { if (!(paid && i === inv.payments.length - 1)) steps.push([`Received ${inr(p.cash)}`, true]); });
+  steps.push([paid ? `Customer paid ${inr(cycle.pay.cash)}` : "Customer pays from the link", paid]);
+  steps.push([cycle.matched ? `Payment matched to INV-${inv.no}` : `Payment matches to INV-${inv.no}`, cycle.matched]);
   $("#timeline").innerHTML = steps.map(([t, d]) => d ? `<li>${TICK}<span>${t}</span></li>` : `<li class="next"><span>${t}</span></li>`).join("");
+  updatePay();
+}
+function updatePay() {
+  const inv = cur(), m = methodOf(inv);
+  if (cycle.stage === "paid") {
+    const p = cycle.pay;
+    $("#payIn").value = p.cash;
+    $("#payMax").textContent = p.full ? "Paid in full." : `Part payment. ${inr(p.left)} is still due.`;
+    $("#payHint").textContent = "";
+    $("#tdsNote").textContent = p.tds ? `${inr(p.tds)} went to the tax department as TDS.` : "No TDS deducted.";
+    $("#payBtn").disabled = false; $("#payBtn").textContent = "See how it matched";
+    $("#payFine").textContent = `Paid ${inr(p.cash)} on ${dateStr(ISSUE)}.`;
+    return;
+  }
+  const q = quote(inv, +$("#payIn").value, cycle.tds);
+  $("#payMax").textContent = `Up to ${inr(q.max)}${cycle.tds ? " after TDS" : ""}. Pay less to pay part now.`;
+  $("#payHint").textContent = q.ok ? "" : q.msg;
+  $("#tdsNote").textContent = !cycle.tds ? "Pay without deducting TDS."
+    : q.ok ? `${inr(q.tds)} goes to the tax department, so paying ${inr(q.cash)} settles ${inr(q.settled)}.`
+    : "2% of the taxable value goes to the tax department.";
+  $("#payBtn").disabled = !q.ok;
+  $("#payBtn").textContent = q.ok ? `Pay ${inr(q.cash)} ${m === "upi" ? "with UPI" : "by bank transfer"}` : "Pay";
+  $("#payFine").textContent = "Demo only. No real payment is made and nothing is stored.";
+}
+function pay() {
+  const inv = cur();
+  if (cycle.stage === "paid") { go("match", { focus: true }); return; }
+  const q = quote(inv, +$("#payIn").value, cycle.tds);
+  if (!q.ok) return;
+  const m = methodOf(inv), c = CUSTOMERS[inv.cust];
+  /* Snapshot the open invoices as they were before this payment, for the match screen. */
+  const open = [
+    ...SEED.filter(r => r.st !== "paid").map(r => ({ no: r.no, cust: r.cust, total: r.total, st: r.st, label: r.label || labelOf(r.st, r.total, r.due) })),
+    ...invoices.filter(i => balance(i) > 0).map(i => ({ no: i.no, cust: i.cust, total: i.total, st: stOf(i), label: labelOf(stOf(i), balance(i), shortDate(dueOf(i))) })),
+  ].sort((a, b) => a.no - b.no);
+  cycle.before = { bal: balance(inv), open };
+  inv.settled += q.settled;
+  inv.payments.push({ cash: q.cash, tds: q.tds, settled: q.settled, method: m });
+  const k = inv.payments.length;
+  const narr = m === "bank"
+    ? `NEFT/N34617${inv.no}${k}/${c.bank}/${vaNo(inv.no).replace(/ /g, "")}`
+    : `UPI/63452${inv.no}${k}/${c.bank}/INV-${inv.no}`;
+  credits.unshift({ narr, amt: q.cash, note: `Matched to INV-${inv.no} on ${TODAY}` });
+  cycle.pay = { ...q, method: m, narr };
+  cycle.stage = "paid"; cycle.matched = false;
+  toast("Payment received: " + inr(q.cash));
+  go("match", { focus: true });
 }
 
 /* ---------- match screen ---------- */
 let timers = [];
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wbr = s => s.replace(/\//g, "/<wbr>");
 
+function lead(done) {
+  const p = cycle.pay, inv = cur(), n = cycle.before.open.length;
+  const N = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || String(n);
+  const head = `<b>${inr(p.cash)}</b> from ${CUSTOMERS[inv.cust].first} came in ${p.method === "bank" ? "by bank transfer" : "by UPI"}. `;
+  return head + (done
+    ? `${N} invoices were open and nobody typed a reference. It found INV-${inv.no} on its own${p.full ? "" : " and recorded a part payment"}.`
+    : `${N} invoices are open and nobody typed a reference. Watch which one it picks.`);
+}
 function signals() {
-  const c = calc();
-  const first = method() === "bank"
-    ? [`Virtual account matched`, `The credit came into ${VA.no}, which belongs only to INV-1042.`]
-    : [`Invoice number in the UPI note`, `The QR code put INV-1042 in the payment note, so nobody had to type it.`];
-  const s = [
-    first,
-    [S.tds ? `Amount fits after TDS` : `Amount is exact`, S.tds ? `${inr(c.total)} less 2% TDS (${inr(c.tds)}) is ${inr(c.paid)}. That is exactly what arrived.` : `${inr(c.paid)} arrived against ${inr(c.total)} due.`],
-    [`Payer name is close`, `“${C().bank}” on the bank line is ${S.cust}.`],
-  ];
+  const p = cycle.pay, inv = cur(), B = cycle.before.bal, c = CUSTOMERS[inv.cust];
+  const first = p.method === "bank"
+    ? [`Virtual account matched`, `The credit came into ${vaNo(inv.no)}, which belongs only to INV-${inv.no}.`]
+    : [`Invoice number in the UPI note`, `The QR code put INV-${inv.no} in the payment note, so nobody had to type it.`];
+  const amount = !p.full
+    ? [`Part payment`, `${inr(p.cash)}${p.tds ? ` plus ${inr(p.tds)} TDS` : ""} settles ${inr(p.settled)} of the ${inr(B)} due. ${inr(p.left)} is still due.`]
+    : p.tds
+      ? [`Amount fits after TDS`, `${inr(B)} due, less 2% TDS on the taxable part (${inr(p.tds)}), is ${inr(p.cash)}. That is exactly what arrived.`]
+      : [`Amount is exact`, `${inr(p.cash)} arrived against ${inr(B)} due.`];
+  const s = [first, amount, [`Payer name is close`, `“${c.bank}” on the bank line is ${inv.cust}.`]];
   return s.map(([a, b]) => `<li>${TICK}<span><b>${a}</b><small>${b}</small></span></li>`).join("");
 }
 function after() {
-  const c = calc();
+  const p = cycle.pay, inv = cur(), first = CUSTOMERS[inv.cust].first;
   const a = [
-    [`INV-1042 is paid and matched`, S.rem ? `Closed in the invoice list, and the reminders stop.` : `Closed in the invoice list.`],
-    [`Receipt sent to ${C().first}`, `On WhatsApp and email.`],
-    [`Entry ready for your books`, `Receipt voucher for ${inr(c.paid)} ready to sync to Tally or Zoho Books (sample).`],
+    p.full
+      ? [`INV-${inv.no} is paid and matched`, inv.rem ? `Closed in the invoice list, and the reminders stop.` : `Closed in the invoice list.`]
+      : [`INV-${inv.no} is part paid`, `${inr(p.left)} is still due.${inv.rem ? " Reminders continue for the balance." : ""}`],
+    [`Receipt sent to ${first}`, `For ${inr(p.cash)}, on WhatsApp and email.`],
+    [`Entry ready for your books`, `Receipt voucher for ${inr(p.cash)} ready to sync to Tally or Zoho Books (sample).`],
   ];
-  if (S.tds) a.push([`TDS of ${inr(c.tds)} noted`, `Held as tax credit to claim, so the books don't show a short payment.`]);
+  if (p.tds) a.push([`TDS of ${inr(p.tds)} noted`, `Held as tax credit to claim, so the books don't show a short payment.`]);
   return a.map(([x, y]) => `<li>${TICK}<span><b>${x}</b><small>${y}</small></span></li>`).join("");
 }
 function placeWire(show) {
-  const led = $("#ledger"), w = $("#wire");
-  if (getComputedStyle(w).display === "none") return;
-  const L = led.getBoundingClientRect(), a = $("#credit").getBoundingClientRect(), b = $("#mInv42").getBoundingClientRect();
+  const led = $("#ledger"), w = $("#wire"), t = $("#mTarget");
+  if (getComputedStyle(w).display === "none" || !t) return;
+  const L = led.getBoundingClientRect(), a = $("#credit").getBoundingClientRect(), b = t.getBoundingClientRect();
   const x1 = a.right - L.left, y1 = a.top + a.height / 2 - L.top, x2 = b.left - L.left, y2 = b.top + b.height / 2 - L.top;
   const mx = (x1 + x2) / 2;
-  const d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
-  const p = $("#wirePath"); p.setAttribute("d", d);
-  const len = Math.ceil(p.getTotalLength()); w.style.setProperty("--len", len);
+  const p = $("#wirePath"); p.setAttribute("d", `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+  w.style.setProperty("--len", Math.ceil(p.getTotalLength()));
   $("#wireA").setAttribute("cx", x1); $("#wireA").setAttribute("cy", y1);
   $("#wireB").setAttribute("cx", x2); $("#wireB").setAttribute("cy", y2);
   if (!show) w.classList.remove("draw");
 }
-const lead = (done) => `<b>${inr(calc().paid)}</b> from ${C().first} came in ${method() === "bank" ? "by bank transfer" : "by UPI"}. ` +
-  (done ? "Three invoices were open and nobody typed a reference. It found INV-1042 on its own." : "Three invoices are open and nobody typed a reference. Watch which one it picks.");
 function matchBase() {
-  const c = calc(), b = C().bank;
+  const p = cycle.pay, inv = cur();
   $("#matchLead").innerHTML = lead(false);
-  $("#narr").innerHTML = method() === "bank"
-    ? `NEFT/<wbr>N3461772219/<wbr>${b}/<wbr>${VA.no.replace(/ /g, "")}`
-    : `UPI/<wbr>634521907788/<wbr>${b}/<wbr>INV-1042`;
-  $("#crAmt").textContent = inr(c.paid);
-  $("#mInv42 .nar").innerHTML = `<b>INV-1042</b>${C().short}`;
-  $("#m42Amt").textContent = inr(c.total);
+  $("#stmt").innerHTML =
+    `<div class="line is-new hold" id="credit"><div class="nar">${wbr(p.narr)}</div><b class="amt">${inr(p.cash)}</b>
+      <div class="st-row"><span class="who">${CUSTOMERS[inv.cust].short}</span><span id="crSt"></span></div></div>` +
+    credits.slice(1, 4).map(cr => `<div class="line past"><div class="nar">${wbr(cr.narr)}</div><b class="amt">${inr(cr.amt)}</b>
+      <div class="st-row"><span class="who">${cr.note}</span><span class="tick">${TICK}</span></div></div>`).join("");
+  $("#openList").innerHTML = cycle.before.open.map(r => {
+    const me = r.no === inv.no;
+    return `<div class="line"${me ? ' id="mTarget"' : ""}><div class="nar"><b>INV-${r.no}</b>${CUSTOMERS[r.cust].short}</div><b class="amt">${inr(r.total)}</b>
+      <div class="st-row"><span class="mst">${status(r.st, r.label)}</span>${me ? `<span class="stamp" aria-hidden="true">${p.full ? "PAID" : "PART PAID"}<small>16 DEC 2026</small></span><span class="tick">${TICK}</span>` : ""}</div></div>`;
+  }).join("");
   $("#signals").innerHTML = signals();
   $("#after").innerHTML = after();
 }
 function showMatched() {
+  const p = cycle.pay;
   $("#credit").className = "line settled hl";
-  $("#credit .who").textContent = "Matched to INV-1042";
+  $("#credit .who").textContent = `Matched to INV-${cycle.inv}`;
   $("#crSt").innerHTML = `<span class="tick">${TICK}</span>`;
-  $("#mInv42").className = "line settled hl";
-  $("#m42St").innerHTML = status("paid", "Paid");
+  const t = $("#mTarget");
+  t.className = "line settled hl";
+  t.querySelector(".mst").innerHTML = p.full ? status("paid", "Paid") : status("part", `Part paid, ${inr(p.left)} due`);
   $("#why").classList.add("show");
   $("#matchLead").innerHTML = lead(true);
   placeWire(true); $("#wire").classList.add("draw");
-  S.matched = true;
+  cycle.matched = true;
   updateRail();
+  startCountdown();
 }
 function runMatch(animate) {
-  timers.forEach(clearTimeout); timers = [];
+  timers.forEach(clearTimeout); timers = []; stopCountdown(); $("#autoBox").hidden = true;
   matchBase();
   if (!animate || reduce()) { showMatched(); return; }
-  const cr = $("#credit"), inv = $("#mInv42");
-  cr.className = "line is-new hold"; inv.className = "line";
-  $("#credit .who").textContent = C().short;
+  const cr = $("#credit"), inv = $("#mTarget");
   $("#crSt").innerHTML = `<span class="st st-work">Looking for a match</span>`;
-  $("#m42St").innerHTML = status("sent", "Sent, due " + dateStr(dueDate()).replace(/ \d{4}$/, ""));
   $("#why").classList.remove("show"); $("#wire").classList.remove("draw");
   later(() => { cr.classList.remove("hold"); cr.classList.add("in"); placeWire(false); }, 350);
   later(() => { cr.classList.add("hl"); }, 1050);
@@ -689,18 +778,47 @@ function runMatch(animate) {
   later(showMatched, 2750);
 }
 
+/* After a match, go back to the invoice list on its own, ready for the next invoice. */
+const AUTO_SECS = 6;
+let cd = null;
+function stopCountdown() { clearInterval(cd); cd = null; }
+function startCountdown() {
+  stopCountdown();
+  let n = AUTO_SECS;
+  const box = $("#autoBox");
+  box.classList.remove("stopped"); box.style.setProperty("--secs", AUTO_SECS + "s");
+  const bar = box.querySelector(".bar i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+  const say = () => { $("#autoText").textContent = `Back to invoices in ${n} second${n === 1 ? "" : "s"}, ready for the next one.`; };
+  box.hidden = false; $("#stay").hidden = false; say();
+  cd = setInterval(() => {
+    n--;
+    if (n > 0) { say(); return; }
+    stopCountdown();
+    const inv = cur(), full = cycle.pay.full;
+    go("invoices", { focus: true });
+    toast(`INV-${inv.no} ${full ? "is paid and matched" : "is part paid"}. Ready for the next invoice.`);
+  }, 1000);
+}
+/* Ends the send -> pay -> match round: the invoice stays in the list, the rail starts again at step 1. */
+function endCycle() {
+  const inv = cur(), p = cycle.pay;
+  note = p.full ? `INV-${inv.no} closed on its own.` : `INV-${inv.no} is part paid, ${inr(p.left)} still due.`;
+  freshNo = inv.no;
+  cycle = newCycle();
+}
+
 /* ---------- navigation ---------- */
 const VIEWS = ["invoices", "new", "pay", "match"];
 const STEP = { invoices: 1, new: 1, pay: 2, match: 3 };
 const HEAD = { invoices: "#h-inv", new: "#h-new", pay: "#h-pay", match: "#h-match" };
 const HINT = { 1: "Create it, add GST, send the pay link", 2: "One link, UPI or bank transfer", 3: "The bank credit finds its invoice" };
 const LOCKED_HINT = { 2: "Opens once you send the invoice", 3: "Opens once the customer pays" };
-const LOCKED_MSG = { pay: "Send the invoice first. Click Create invoice, then Send invoice.", match: "The customer has to pay first. Do that in step 2." };
-const unlocked = v => v === "pay" ? S.stage !== "draft" : v === "match" ? S.stage === "paid" : true;
+const LOCKED_MSG = { pay: "Send an invoice first. Click Create invoice, then Send invoice.", match: "The customer has to pay first. Do that in step 2." };
+const unlocked = v => v === "pay" ? cycle.stage !== "draft" : v === "match" ? cycle.stage === "paid" : true;
 
 function updateRail() {
-  const cur = STEP[S.view];
-  const done = { 1: S.stage !== "draft", 2: S.stage === "paid", 3: S.matched };
+  const cur = STEP[view];
+  const done = { 1: cycle.stage !== "draft", 2: cycle.stage === "paid", 3: cycle.matched };
   const locked = { 1: false, 2: !unlocked("pay"), 3: !unlocked("match") };
   [1, 2, 3].forEach(i => {
     const b = $("#r" + i);
@@ -712,17 +830,20 @@ function updateRail() {
     if (i === cur) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
   });
 }
-function go(view, opts = {}) {
-  if (!VIEWS.includes(view)) view = "invoices";
+function go(next, opts = {}) {
+  if (!VIEWS.includes(next)) next = "invoices";
+  timers.forEach(clearTimeout); timers = []; stopCountdown();
+  /* Back on step 1 after a payment: that round is finished. */
+  if ((next === "invoices" || next === "new") && cycle.stage === "paid") endCycle();
   /* A link straight to a later step opens the furthest step you can actually be on. */
-  if (!unlocked(view)) view = unlocked("pay") ? "pay" : "invoices";
-  timers.forEach(clearTimeout); timers = [];
-  S.view = view;
+  if (!unlocked(next)) next = unlocked("pay") ? "pay" : "invoices";
+  const entering = next !== view;
+  view = next;
   VIEWS.forEach(v => $("#v-" + v).hidden = v !== view);
   if (view === "invoices") renderList();
   if (view === "new") renderForm();
-  if (view === "pay") renderPay();
-  if (view === "match") runMatch(!S.matched);
+  if (view === "pay") { if (entering && cycle.stage !== "paid") resetPayInput(); renderPay(); }
+  if (view === "match") runMatch(!cycle.matched);
   updateRail();
   if (location.hash !== "#" + view) history.replaceState(null, "", "#" + view);
   if (!opts.keepScroll) window.scrollTo({ top: 0 });
@@ -730,7 +851,7 @@ function go(view, opts = {}) {
 }
 function toast(msg, warn = false) {
   const t = $("#toast"); t.textContent = msg; t.classList.toggle("warn", warn); t.classList.add("on");
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 3200);
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 3400);
 }
 
 $$(".rail [data-go]").forEach(b => b.addEventListener("click", () => {
@@ -738,45 +859,50 @@ $$(".rail [data-go]").forEach(b => b.addEventListener("click", () => {
   if (!unlocked(v)) { toast(LOCKED_MSG[v], true); return; }
   go(v, { focus: true });
 }));
-$("#newInv").addEventListener("click", () => go("new", { focus: true }));
+$("#newInv").addEventListener("click", () => {
+  if (cycle.stage === "sent") cycle = newCycle();   /* the sent one stays open in the list */
+  go("new", { focus: true });
+});
+$("#rows").addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  cycle = newCycle(); cycle.inv = +b.dataset.open; cycle.stage = "sent";
+  go("pay", { focus: true });
+});
 $("#cancelNew").addEventListener("click", () => go("invoices", { focus: true }));
-$("#viewPay").addEventListener("click", () => go("pay", { focus: true }));
-$("#toList").addEventListener("click", () => { fresh = true; go("invoices", { focus: true }); });
+$("#toList").addEventListener("click", () => go("invoices", { focus: true }));
 $("#replay").addEventListener("click", () => runMatch(true));
-$("#restart").addEventListener("click", () => {
-  timers.forEach(clearTimeout); timers = [];
-  resetState(); fresh = false; syncForm();
-  go("invoices", { focus: true });
-  toast("Demo restarted");
+$("#stay").addEventListener("click", () => {
+  stopCountdown();
+  $("#autoBox").classList.add("stopped");
+  $("#autoText").textContent = "Staying on this screen. Use See updated invoices when you're done.";
+  $("#stay").hidden = true;
 });
 $("#invForm").addEventListener("input", () => {
-  if (S.stage !== "draft") return;
   const g = id => $("#" + id);
-  S.cust = g("cust").value; S.qty = Math.max(0, +g("qty").value || 0); S.rate = Math.max(0, +g("rate").value || 0);
-  S.surf = Math.max(0, +g("surf").value || 0); S.net = +g("net").value;
-  S.upi = g("oUpi").checked; S.va = g("oVa").checked; S.rem = g("oRem").checked;
+  draft.cust = g("cust").value; draft.desc = g("desc").value.trim();
+  draft.base = Math.max(0, Math.round(+g("amt").value || 0)); draft.net = +g("net").value;
+  draft.upi = g("oUpi").checked; draft.va = g("oVa").checked; draft.rem = g("oRem").checked;
   renderForm();
 });
 $("#invForm").addEventListener("submit", e => {
   e.preventDefault();
-  if (S.stage !== "draft" || sendProblem()) return;
-  S.stage = "sent";
-  toast("Invoice sent to " + C().short);
+  if (sendProblem()) return;
+  const t = taxOf(draft.base, draft.cust);
+  const inv = { ...draft, desc: draft.desc || "Services", no: nextNo++, total: draft.base + t.gst, settled: 0, payments: [] };
+  invoices.push(inv);
+  cycle = newCycle(); cycle.inv = inv.no; cycle.stage = "sent";
+  draft = { ...DRAFT }; syncForm(); note = "";
+  toast(`INV-${inv.no} sent to ${CUSTOMERS[inv.cust].short}`);
   go("pay", { focus: true });
 });
-$("#tdsOn").addEventListener("change", e => { if (S.stage === "paid") return; S.tds = e.target.checked; renderPay(); });
-$("#method").addEventListener("change", e => { if (S.stage === "paid") return; S.method = e.target.value; renderPay(); });
-$("#payBtn").addEventListener("click", () => {
-  if (S.stage === "paid") { go("match", { focus: true }); return; }
-  S.stage = "paid"; S.matched = false;
-  toast("Payment received: " + inr(calc().paid));
-  go("match", { focus: true });
-});
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h !== S.view) go(h); });
-let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (S.view === "match") placeWire(true); }, 120); });
+$("#tdsOn").addEventListener("change", e => { if (cycle.stage === "paid") return; cycle.tds = e.target.checked; resetPayInput(); updatePay(); });
+$("#method").addEventListener("change", e => { if (cycle.stage === "paid") return; cycle.method = e.target.value; renderPay(); });
+$("#payIn").addEventListener("input", updatePay);
+$("#payBtn").addEventListener("click", pay);
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h !== view) go(h); });
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (view === "match") placeWire(true); }, 120); });
 
 if (PARTNER.name) { const by = $("#by"); by.innerHTML = "Prepared for <b>" + PARTNER.name + "</b>"; by.hidden = false; }
-$$("[data-tick]").forEach(e => e.innerHTML = TICK);
 syncForm();
 go(location.hash.slice(1) || "invoices", { keepScroll: true });
 </script>
