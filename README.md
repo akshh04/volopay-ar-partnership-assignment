@@ -44,4 +44,5 @@ Needs Python 3 with `pypdf`, plus Node with Playwright.
 python3 -I docs/build_docs.py            # docs/plan.html, brochure.html and both PDFs
 python3 -I prototype/_build/build.py     # prototype/index.html from the source and fonts
 python3 -I partner-list/build_sheet.py   # partner_list.xlsx and .csv
+node prototype/_build/e2e.js             # 37 end-to-end checks on the prototype (needs Playwright)
 ```
