@@ -4,7 +4,7 @@ About 573 spoken words, which is roughly 4:24 at 130 words a minute. The demo pa
 Read each part aloud once with a timer before you record. If a part runs long, cut the sentences marked (optional).
 Replace `[YOUR NAME]` once. Everything else is ready to read.
 
-**Screen setup:** one browser window. Four tabs open in this order: the Google Sheet, the plan PDF, the prototype, the brochure PDF. Record with Loom, QuickTime or OBS (screen plus a small face cam is fine). Switch tabs at each cue. You never need to type on camera.
+**Screen setup:** one browser window. Four tabs open in this order: the Google Sheet, the plan PDF, the prototype, the brochure PDF. Record with your computer's built-in screen recorder, microphone on: on Windows 11, Snipping Tool > Record (or Win + Alt + R); on a Mac, Cmd + Shift + 5. Your face does not need to be on screen. Switch tabs at each cue. You never need to type: the prototype is prefilled.
 
 ---
 
@@ -77,6 +77,6 @@ Face the camera for the first sentence of B1 and the whole of B3.
 
 - Open each LinkedIn link in the sheet for CFO Bridge and re-check Srinivasan's title. People change roles.
 - CFO Bridge and Contetra: CFO Bridge's own website and the founder's LinkedIn post confirm they combined in November 2026, and the website still uses the CFO Bridge name. There is no independent press coverage, so keep the B1 line as congratulations, not as news you broke.
-- Put your name and email into the `CONTACT` block at the bottom of `docs/brochure.src.html`, then run the docs build (see README).
+- The brochure's "Let's talk" box still says "Volopay partnerships team". To put your own name and email there, send them to Claude and the brochure will be rebuilt at the same link.
 - Do not mention any number that is not in the plan, brochure or sheet. Every figure here has a source on those pages.
-- The terms are illustrative. Say so, as the script does.
+- The terms are illustrative, not approved by Volopay. The script calls them "a starting point for us to agree"; keep that wording.
